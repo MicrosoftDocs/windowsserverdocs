@@ -4,7 +4,7 @@ description:  'Learn how to enable Hotpatch for Windows Server Datacenter: Azure
 author: robinharwood
 ms.author: roharwoo
 ms.topic: how-to
-ms.date: 11/15/2024
+ms.date: 12/03/2026
 ---
 
 # Enable Hotpatch for Azure Edition virtual machines on Azure Local
@@ -71,7 +71,7 @@ steps:
    $parameters = $parameters = @{
        Path = $registryPath
        Name = "HotPatchTableSize"
-       Value = "0x1000"
+       Value = "0x2000"
        Force = $True
        PropertyType = "DWORD"
    }
