@@ -22,7 +22,7 @@ New to Windows Admin Center? Learn more about [Windows Admin Center](../overview
 - Admin privileges or equivalent permissions on the machine where you're installing Windows Admin Center.
 - Download the Windows Admin Center installer from the [Windows Admin Center Evaluation Center](https://www.microsoft.com/evalcenter/download-windows-admin-center) to the machine where you want to install Windows Admin Center.
 - For Virtualization Mode, a dedicated Windows Server machine with:
-   <!-- Before publication, confirm the GA operating system, edition, domain membership, FQDN DNS, and same-domain managed-host requirements. -->
+  - Windows Server 2022 (version 20348.4294 or higher) or Windows Server 2025 Standard or Datacenter edition 
   - At least four processor cores.
   - At least 8 GB of memory.
   - At least 10 GB of available disk space.
