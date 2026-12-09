@@ -80,6 +80,9 @@ The following prerequisites are required when you use Microsoft Entra multifacto
 - Enterprise administrator credentials to configure the AD FS farm for Microsoft Entra multifactor authentication.
 - You'll need either an account that has the [Application Administrator](/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) role on your instance of Microsoft Entra ID to configure it by using PowerShell.
 
+> [!IMPORTANT]
+> Use dedicated administrative accounts with only the permissions you need for this procedure. Grant or activate the listed administrative access only when you need it and remove or deactivate it after configuration is complete.
+
 [!INCLUDE [Azure AD PowerShell deprecation note](~/../WindowsServerDocs/reusable-content/msgraph-powershell/includes/aad-powershell-deprecation-note.md)]
 
 ## Configure the AD FS Servers
@@ -276,7 +279,7 @@ If you're using Microsoft Entra multifactor authentication as primary authentica
 When Microsoft Entra ID as extra authentication is being attempted, the unproofed user sees an AD FS error page containing the following messages:
 
 ```html
-<div id='mfaGreetingDescription' class='groupMargin'>For security reasons, we require additional information to verify your account (mahesh@jenfield.net)</div>
+<div id='mfaGreetingDescription' class='groupMargin'>For security reasons, we require additional information to verify your account (user@contoso.com)</div>
     <div id="errorArea">
         <div id="openingMessage" class="groupMargin bigText">
             An error occurred
