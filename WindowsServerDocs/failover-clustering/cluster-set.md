@@ -6,6 +6,7 @@ ms.topic: how-to
 ms.date: 09/08/2022
 ms.author: roharwoo
 ms.reviewer: robhindman
+ai-usage: ai-assisted
 ---
 
 # Deploy a cluster set
@@ -191,8 +192,7 @@ The `Get-ClusterSetOptimalNodeForVM` command identifies the optimal cluster and 
 $memoryinMB=4096
 $vpcount = 1
 $targetnode = Get-ClusterSetOptimalNodeForVM -CimSession CSMASTER -VMMemory $memoryinMB -VMVirtualCoreCount $vpcount -VMCpuReservation 10
-$secure_string_pwd = convertto-securestring "<password>" -asplaintext -force
-$cred = new-object -typename System.Management.Automation.PSCredential ("<domain\account>",$secure_string_pwd)
+$cred = Get-Credential -UserName "<domain\account>" -Message "Enter credentials for the remote host"
 
 # Deploy the virtual machine on the optimal node
 Invoke-Command -ComputerName $targetnode.name -scriptblock { param([String]$storagepath); New-VM CSVM1 -MemoryStartupBytes 3072MB -path $storagepath -NewVHDPath CSVM.vhdx -NewVHDSizeBytes 4194304 } -ArgumentList @("\\SOFS-CLUSTER1\VOLUME1") -Credential $cred | Out-Null
@@ -339,8 +339,6 @@ $memoryinMB=4096
 $vpcount = 1
 $av = Get-ClusterSetAvailabilitySet -Name CSMASTER-AS -CimSession CSMASTER
 $targetnode = Get-ClusterSetOptimalNodeForVM -CimSession CSMASTER -VMMemory $memoryinMB -VMVirtualCoreCount $vpcount -VMCpuReservation 10 -AvailabilitySet $av
-$secure_string_pwd = convertto-securestring "<password>" -asplaintext -force
-$cred = new-object -typename System.Management.Automation.PSCredential ("<domain\account>",$secure_string_pwd)
 ```
 
 ## Remove a cluster from a set
