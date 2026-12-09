@@ -309,7 +309,7 @@ This Windows PowerShell script enables preauthentication for all devices, not ju
 ```
 Add-WebApplicationProxyApplication
      -BackendServerUrl 'https://mail.contoso.com'
-     -ExternalCertificateThumbprint '697F4FF0B9947BB8203A96ED05A3021830638E50'
+     -ExternalCertificateThumbprint 'AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00'
      -ExternalUrl 'https://mail.contoso.com'
      -Name 'Exchange'
      -ExternalPreAuthentication ADFSforRichClients
@@ -321,7 +321,7 @@ The following preauthenticates only workplace joined devices:
 ```
 Add-WebApplicationProxyApplication
      -BackendServerUrl 'https://mail.contoso.com'
-     -ExternalCertificateThumbprint '697F4FF0B9947BB8203A96ED05A3021830638E50'
+     -ExternalCertificateThumbprint 'AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00'
      -EnableHTTPRedirect:$true
      -ExternalUrl 'https://mail.contoso.com'
      -Name 'Exchange'
