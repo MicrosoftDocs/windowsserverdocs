@@ -6,6 +6,7 @@ author: robinharwood
 ms.author: roharwoo
 ms.date: 10/16/2017
 ms.custom: sfi-image-nochange
+ai-usage: ai-assisted
 ---
 
 # Software Inventory Logging Aggregator
@@ -288,9 +289,7 @@ Run the following cmdlets in the PowerShell console as an administrator on each 
 
 You will need a valid client SSL certificate in .pfx format to use these steps.  The thumbprint of this certificate will need to be added to your SIL Aggregator using the `Set-SILAggregator –AddCertificateThumbprint` cmdlet. This client certificate does not need to match the name of your SIL Aggregator.
 
--   `$secpasswd = ConvertTo-SecureString "<password for the account with permissions to the network location holding your client pfx file>" -AsPlainText –Force`
-
--   `$mycreds = New-Object System.Management.Automation.PSCredential ("<user account with permissions to the network location holding your client  pfx file>", $secpasswd)`
+-   `$mycreds = Get-Credential -Message "Enter credentials for the network location that contains the client PFX file"`
 
 -   `$driveLetters = ([int][char]'C')..([int][char]'Z') | % {[char]$_}`
 
@@ -306,7 +305,7 @@ You will need a valid client SSL certificate in .pfx format to use these steps. 
 
 -   `Remove-PSDrive –Name $firstAvailableDriveLetter`
 
--   `$mypwd = ConvertTo-SecureString -String "<password for the certificate pfx file>" -Force –AsPlainText`
+-   `$mypwd = Read-Host -Prompt "Enter the password for the certificate PFX file" -AsSecureString`
 
 -   `Import-PfxCertificate -FilePath c:\<location\\certificatename.pfx> cert:\localMachine\my -Password $mypwd`
 
@@ -449,7 +448,7 @@ Copyright (c) 2010, RENCI</pre>
 
     `TargetURI        : https://SilContoso`
 
-    `CertificateThumbprint  : 3efc6b8ce7d5eefba5107ede9d1caca550417452, 2dc4ea8bfb64b1246a8c1ffa1b701cd1042a3412`
+    `CertificateThumbprint  : AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00, BB22CC33DD44EE55FF66AA77BB88CC99DD00EE11`
 
     `UserProfile       : Local`
 
