@@ -136,8 +136,8 @@ IP: ID = 0x3C30; Proto = UDP; Len: 328
  IP: Fragment Offset = 0 (0x0) bytes
  IP: Time to Live = 128 (0x80)
  IP: Protocol = UDP - User Datagram
- IP: Checksum = 0x2FA8
- IP: Source Address = 157.54.48.151
+ IP: Checksum = 0x0C36
+ IP: Source Address = 192.168.48.151
  IP: Destination Address = 255.255.255.255
  IP: Data: Number of data bytes remaining = 308 (0x0134)
 
@@ -151,7 +151,7 @@ DHCP: Offer (xid=21274A1D)
  DHCP: Flags (flags) = 0 (0x0)
  DHCP: 0............... = No Broadcast
  DHCP: Client IP Address (ciaddr) = 0.0.0.0
- DHCP: Your IP Address (yiaddr) = 157.54.50.5
+ DHCP: Your IP Address (yiaddr) = 192.168.50.5
  DHCP: Server IP Address (siaddr) = 0.0.0.0
  DHCP: Relay IP Address (giaddr) = 0.0.0.0
  DHCP: Client Ethernet Address (chaddr) = 08002B2ED85E
@@ -164,9 +164,9 @@ DHCP: Offer (xid=21274A1D)
  DHCP: Renewal Time Value (T1) = 8 Days, 0:00:00
  DHCP: Rebinding Time Value (T2) = 14 Days, 0:00:00
  DHCP: IP Address Lease Time = 16 Days, 0:00:00
- DHCP: Server Identifier = 157.54.48.151
- DHCP: Router = 157.54.48.1
- DHCP: NetBIOS Name Service = 157.54.16.154
+ DHCP: Server Identifier = 192.168.48.151
+ DHCP: Router = 192.168.48.1
+ DHCP: NetBIOS Name Service = 192.168.16.154
  DHCP: NetBIOS Node Type = (Length: 1) 04
  DHCP: End of this option field
 
@@ -219,8 +219,8 @@ DHCP: Request (xid=21274A1D)
  DHCP: Option Field (options)
  DHCP: DHCP Message Type = DHCP Request
  DHCP: Client-identifier = (Type: 1) 08 00 2b 2e d8 5e
- DHCP: Requested Address = 157.54.50.5
- DHCP: Server Identifier = 157.54.48.151
+ DHCP: Requested Address = 192.168.50.5
+ DHCP: Server Identifier = 192.168.48.151
  DHCP: Host Name = JUMBO-WS
  DHCP: Parameter Request List = (Length: 7) 01 0f 03 2c 2e 2f 06
  DHCP: End of this option field
@@ -249,8 +249,8 @@ IP: ID = 0x3D30; Proto = UDP; Len: 328
  IP: Fragment Offset = 0 (0x0) bytes
  IP: Time to Live = 128 (0x80)
  IP: Protocol = UDP - User Datagram
- IP: Checksum = 0x2EA8
- IP: Source Address = 157.54.48.151
+ IP: Checksum = 0x0B36
+ IP: Source Address = 192.168.48.151
  IP: Destination Address = 255.255.255.255
  IP: Data: Number of data bytes remaining = 308 (0x0134)
 
@@ -264,7 +264,7 @@ DHCP: ACK (xid=21274A1D)
  DHCP: Flags (flags) = 0 (0x0)
  DHCP: 0............... = No Broadcast
  DHCP: Client IP Address (ciaddr) = 0.0.0.0
- DHCP: Your IP Address (yiaddr) = 157.54.50.5
+ DHCP: Your IP Address (yiaddr) = 192.168.50.5
  DHCP: Server IP Address (siaddr) = 0.0.0.0
  DHCP: Relay IP Address (giaddr) = 0.0.0.0
  DHCP: Client Ethernet Address (chaddr) = 08002B2ED85E
@@ -276,10 +276,10 @@ DHCP: ACK (xid=21274A1D)
  DHCP: Renewal Time Value (T1) = 8 Days, 0:00:00
  DHCP: Rebinding Time Value (T2) = 14 Days, 0:00:00
  DHCP: IP Address Lease Time = 16 Days, 0:00:00
- DHCP: Server Identifier = 157.54.48.151
+ DHCP: Server Identifier = 192.168.48.151
  DHCP: Subnet Mask = 255.255.240.0
- DHCP: Router = 157.54.48.1
- DHCP: NetBIOS Name Service = 157.54.16.154
+ DHCP: Router = 192.168.48.1
+ DHCP: NetBIOS Name Service = 192.168.16.154
  DHCP: NetBIOS Node Type = (Length: 1) 04
  DHCP: End of this option field
 
@@ -330,7 +330,7 @@ DHCP: Request (xid=2757554E)
  DHCP: Option Field (options)
  DHCP: DHCP Message Type = DHCP Request
  DHCP: Client-identifier = (Type: 1) 08 00 2b 2e d8 5e
- DHCP: Requested Address = 157.54.50.5
+ DHCP: Requested Address = 192.168.50.5
  DHCP: Host Name = JUMBO-WS
  DHCP: Parameter Request List = (Length: 7) 01 0f 03 2c 2e 2f 06
  DHCP: End of this option field
@@ -357,8 +357,8 @@ IP: ID = 0x3F1A; Proto = UDP; Len: 328
  IP: Fragment Offset = 0 (0x0) bytes
  IP: Time to Live = 128 (0x80)
  IP: Protocol = UDP - User Datagram
- IP: Checksum = 0x2CBE
- IP: Source Address = 157.54.48.151
+ IP: Checksum = 0x094C
+ IP: Source Address = 192.168.48.151
  IP: Destination Address = 255.255.255.255
  IP: Data: Number of data bytes remaining = 308 (0x0134)
 
@@ -381,7 +381,7 @@ DHCP: NACK (xid=74A005CE)
  DHCP: Magic Cookie = [OK]
  DHCP: Option Field (options)
  DHCP: DHCP Message Type = DHCP NACK
- DHCP: Server Identifier = 157.54.48.151
+ DHCP: Server Identifier = 192.168.48.151
  DHCP: End of this option field
 
 ```
@@ -431,7 +431,7 @@ DHCP: Discover (xid=3ED14752)
  DHCP: Option Field (options)
  DHCP: DHCP Message Type = DHCP Discover
  DHCP: Client-identifier = (Type: 1) 08 00 2b 2e d8 5e
- DHCP: Requested Address = 157.54.51.5
+ DHCP: Requested Address = 192.168.51.5
  DHCP: Host Name = JUMBO-WS
  DHCP: Parameter Request List = (Length: 7) 01 0f 03 2c 2e 2f 06
  DHCP: End of this option field
