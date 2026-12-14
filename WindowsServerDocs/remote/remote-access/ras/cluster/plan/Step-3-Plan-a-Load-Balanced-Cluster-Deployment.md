@@ -39,34 +39,36 @@ This section describes the configuration steps for enabling an external load bal
 
 ##### Planning information
 
-1.  External VIPs (IPs that the client will use to connect to Remote Access) were decided to be 131.107.0.102, 131.107.0.103
+The IPv4 addresses in 192.0.2.0/24 and 198.51.100.0/24 and IPv6 addresses in 2001:db8::/32 are reserved for documentation. Replace the example addresses with addresses appropriate for your network before deployment.
 
-2.  Load balancer on external network self-IPs - 131.107.0.245 (Internet), 131.107.1.245
+1.  External VIPs (IPs that the client uses to connect to Remote Access) are 192.0.2.102 and 192.0.2.103.
+
+2.  Self-IPs for the load balancer on the external network: 192.0.2.245 (Internet) and 198.51.100.245.
 
     The perimeter network (also known as demilitarized zone and DMZ) is between the load balancer on the external network and the Remote Access server.
 
-3.  IP addresses for the Remote Access server on the perimeter network - 131.107.1.102, 131.107.1.103
+3.  IP addresses for the Remote Access server on the perimeter network - 198.51.100.102 and 198.51.100.103.
 
-4.  IP addresses for the Remote Access server on the ELB network (i.e. between the Remote Access server and the load balancer on the internal network) - 30.11.1.101, 2006:2005:11:1::101
+4.  IP addresses for the Remote Access server on the ELB network (that is, between the Remote Access server and the load balancer on the internal network) - 10.11.1.101 and 2001:db8:11:1::101.
 
-5.  Load balancer on internal network self-IPs - 30.11.1.245 2006:2005:11:1::245 (ELB), 30.1.1.245 2006:2005:1:1::245 (Corpnet)
+5.  Self-IPs for the load balancer on the internal network: 10.11.1.245 and 2001:db8:11:1::245 (ELB), and 10.1.1.245 and 2001:db8:1:1::245 (Corpnet).
 
-6.  Internal VIPs (IP addresses used for client web-probe and for network location server, if installed on the Remote Access servers) were decided to be 30.1.1.10, 2006:2005:1:1::10
+6.  The planned internal VIPs are 10.1.1.10 and 2001:db8:1:1::10. These IP addresses are for the client web-probe and, if you install the network location server on the Remote Access servers, the network location server.
 
 ##### Steps
 
-1.  Configure the Remote Access server's external network adapter (that is connected to the perimeter network) with addresses 131.107.0.102, 131.107.0.103. This step is required for the DirectAccess configuration to detect the correct IPsec tunnel endpoints.
+1.  Configure the Remote Access server's external network adapter connected to the perimeter network with the addresses 192.0.2.102 and 192.0.2.103. The DirectAccess configuration requires this step to detect the correct IPsec tunnel endpoints.
 
-2.  Configure the Remote Access server's internal network adapter (that is connected to the ELB network) with the web-probe/network location server IP addresses (30.1.1.10, 2006:2005:1:1::10). This step is required for allowing clients to access the web-probe IP, so the network connectivity assistant correctly indicates the connection status to DirectAccess. This step also allows access to the network location server, if it is configured on the DirectAccess server.
+2.  Configure the Remote Access server's internal network adapter connected to the ELB network with the web-probe/network location server IP addresses 10.1.1.10 and 2001:db8:1:1::10. Clients need this configuration to access the web-probe IP so the network connectivity assistant correctly indicates the connection status to DirectAccess. The configuration also provides access to the network location server if you configure it on the DirectAccess server.
 
     > [!NOTE]
     > Make sure that the domain controller is reachable from the Remote Access server with this configuration.
 
 3.  Configure DirectAccess single server on the Remote Access server.
 
-4.  Enable external load balancing in the DirectAccess configuration. Use 131.107.1.102 as the external dedicated IP address (DIP) (131.107.1.103 will be selected automatically), use 30.11.1.101, 2006:2005:11:1::101 as the internal DIPs.
+4.  Enable external load balancing in the DirectAccess configuration. Use 198.51.100.102 as the external dedicated IP address (DIP). The address 198.51.100.103 is selected automatically. Use 10.11.1.101 and 2001:db8:11:1::101 as the internal DIPs.
 
-5.  Configure the external virtual IPs (VIP) on the external load balancer with addresses 131.107.0.102 and 131.107.0.103. Also, configure the internal VIPs on the external load balancer with addresses 30.1.1.10 and 2006:2005:1:1::10.
+5.  Configure the external virtual IPs (VIP) on the external load balancer with addresses 192.0.2.102 and 192.0.2.103. Also, configure the internal VIPs on the external load balancer with addresses 10.1.1.10 and 2001:db8:1:1::10.
 
 6.  The Remote Access server will now be configured with the planned IP addresses, and the external and internal IP addresses for the cluster will be configured according to the planned IP addresses.
 
