@@ -78,7 +78,7 @@ For more information about events in these logs, see [Authentication Policies an
 #### Troubleshoot TGT expiration
 Normally, the domain controller sets the TGT lifetime and renewal based on the domain policy as shown in the following Group Policy Management Editor window.
 
-![Screenshot of Group Policy Management Editor showing the maximum lifetime and renewal settings for user tickets.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TGTExpiration.png)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TGTExpiration.png" alt-text="Screenshot of Group Policy Management Editor showing the maximum lifetime and renewal settings for user tickets.":::
 
 For **Protected Users**, the following settings are hard-coded:
 
@@ -89,7 +89,7 @@ For **Protected Users**, the following settings are hard-coded:
 #### Troubleshoot delegation issues
 Previously, if a technology that uses Kerberos delegation was failing, the client account was checked to see if **Account is sensitive and cannot be delegated** was set. However, if the account is a member of **Protected Users**, it might not have this setting configured in Active Directory Administrative Center (ADAC). As a result, check the setting and group membership when you troubleshoot delegation issues.
 
-![Animated screenshot of the Account tab showing the Account is sensitive and cannot be delegated check box.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TshootDelegation.gif)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TshootDelegation.gif" alt-text="Screenshot of an animated view of the Account tab showing the Account is sensitive and cannot be delegated check box.":::
 
 ### Audit authentication attempts
 To audit authentication attempts explicitly for the members of the **Protected Users** group, you can continue to collect security log audit events or collect the data in the new operational administrative logs. For more information about these events, see [Authentication Policies and Authentication Policy Silos](/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dn486813(v=ws.11)).
@@ -110,7 +110,7 @@ Accounts for services and computers cannot be members of **Protected Users**. Th
 
 -   Deny delegation with unconstrained or constrained delegation: To restrict an account, open Active Directory Administrative Center (ADAC) and select the **Account is sensitive and cannot be delegated** check box.
 
-    ![Animated screenshot of the Account tab showing the Account is sensitive and cannot be delegated check box.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TshootDelegation.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TshootDelegation.gif" alt-text="Screenshot of an animated view of the Account tab showing the Account is sensitive and cannot be delegated check box.":::
 
 ## Authentication policies
 Authentication Policies is a new container in AD DS that contains authentication policy objects. Authentication policies can specify settings that help mitigate exposure to credential theft, such as restricting TGT lifetime for accounts or adding other claims-related conditions.
@@ -126,7 +126,7 @@ In  Windows Server 2012 , Dynamic Access Control introduced an Active Directory 
 ### Quick Kerberos refresher
 The Kerberos authentication protocol consists of three types of exchanges, also known as subprotocols:
 
-![Animated diagram showing the Kerberos authentication service, ticket-granting service, and client/server authentication exchanges.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_KerbRefresher.gif)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_KerbRefresher.gif" alt-text="Diagram that shows an animation of the Kerberos authentication service, ticket-granting service, and client/server authentication exchanges.":::
 
 -   The Authentication Service (AS) Exchange (KRB_AS_*)
 
@@ -151,7 +151,7 @@ You can restrict initial authentication or the AS exchange by configuring:
 
 -   Access control conditions to restrict user sign-on, which must be met by devices from which the AS exchange is coming
 
-![Animated diagram showing a ticket-granting ticket lifetime and device access conditions for restricting where users can sign in.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_RestrictAS.gif)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_RestrictAS.gif" alt-text="Diagram that shows an animation of a ticket-granting ticket lifetime and device access conditions for restricting where users can sign in.":::
 
 You can restrict service ticket requests through a ticket-granting service (TGS) exchange by configuring:
 
@@ -176,14 +176,14 @@ The user's account domain must be at  Windows Server 2012 R2  domain functional 
 
 1.  In the Default Domain Controllers Policy, select **Enabled** to enable **Key Distribution Center (KDC) client support for claims, compound authentication and Kerberos armoring** in Computer Configuration | Administrative Templates | System | KDC.
 
-    ![Animated screenshot of Group Policy Management Editor highlighting the KDC client support setting.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_EnableKDCClaims.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_EnableKDCClaims.gif" alt-text="Screenshot of an animated view of Group Policy Management Editor highlighting the KDC client support setting.":::
 
 2.  Under **Options**, in the drop-down list box, select **Always provide claims**.
 
     > [!NOTE]
     > **Supported** can also be configured, but because the domain is at  Windows Server 2012 R2  DFL, having the DCs always provide claims will allow user claims-based access checks to occur when using non-claims aware devices and hosts to connect to claims-aware services.
 
-    ![Screenshot of the KDC client support policy showing Always provide claims selected under Options.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AlwaysProvideClaims.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AlwaysProvideClaims.png" alt-text="Screenshot of the KDC client support policy showing Always provide claims selected under Options.":::
 
     > [!WARNING]
     > Configuring **Fail unarmored authentication requests** will result in authentication failures from any operating system which does not support Kerberos armoring, such as  Windows 7  and previous operating systems, or operating systems beginning with Windows 8, which have not been explicitly configured to support it.
@@ -192,20 +192,20 @@ The user's account domain must be at  Windows Server 2012 R2  domain functional 
 
 1.  Open Active Directory Administrative Center (ADAC).
 
-    ![Animated screenshot showing how to open Active Directory Administrative Center from Server Manager.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_OpenADAC.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_OpenADAC.gif" alt-text="Screenshot of an animation showing how to open Active Directory Administrative Center from Server Manager.":::
 
     > [!NOTE]
     > The selected **Authentication** node is visible for domains which are at  Windows Server 2012 R2  DFL. If the node does not appear, then try again by using a domain administrator account from a domain that is at  Windows Server 2012 R2  DFL.
 
 2.  Select **Authentication Policies**, and then select **New** to create a new policy.
 
-    ![Animated screenshot of Active Directory Administrative Center showing the New Authentication Policy command.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_NewAuthNPolicy.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_NewAuthNPolicy.gif" alt-text="Screenshot of an animated view of Active Directory Administrative Center showing the New Authentication Policy command.":::
 
     Authentications Policies must have a display name and are enforced by default.
 
 3.  To create an audit-only policy, select **Only audit policy restrictions**.
 
-    ![Animated screenshot of a new authentication policy with Only audit policy restrictions selected.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_NewAuthNPolicyAuditOnly.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_NewAuthNPolicyAuditOnly.gif" alt-text="Screenshot of an animated view of a new authentication policy with Only audit policy restrictions selected.":::
 
     Authentication policies are applied based on the Active Directory account type. A single policy can apply to all three account types by configuring settings for each type. Account types are:
 
@@ -219,107 +219,107 @@ The user's account domain must be at  Windows Server 2012 R2  domain functional 
 
 4.  To configure a TGT lifetime for user accounts, select the **Specify a Ticket-Granting Ticket lifetime for user accounts** check box and enter the time in minutes.
 
-    ![Animated screenshot of a new authentication policy showing a 600-minute ticket-granting ticket lifetime.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TGTLifetime.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TGTLifetime.gif" alt-text="Screenshot of an animated view of a new authentication policy showing a 600-minute ticket-granting ticket lifetime.":::
 
     For example, if you want a 10-hour maximum TGT lifetime, enter **600** as shown. If no TGT lifetime is configured, then if the account is a member of the **Protected Users** group, the TGT lifetime and renewal is 4 hours. Otherwise, TGT lifetime and renewal are based on the domain policy as seen in the following Group Policy Management Editor window for a domain with default settings.
 
-    ![Screenshot of Group Policy Management Editor showing default ticket lifetime and renewal settings.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TGTExpiration.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_TGTExpiration.png" alt-text="Screenshot of Group Policy Management Editor showing default ticket lifetime and renewal settings.":::
 
 5.  To restrict the user account to select devices, select **Edit** to define the conditions that are required for the device.
 
-    ![Animated screenshot of an authentication policy highlighting Edit for conditions on where users can sign in.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_EditAuthNPolicy.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_EditAuthNPolicy.gif" alt-text="Screenshot of an animated view of an authentication policy highlighting Edit for conditions on where users can sign in.":::
 
 6.  In the **Edit Access Control Conditions** window, select **Add a condition**.
 
-    ![Screenshot of the Edit Access Control Conditions window highlighting Add a condition.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCondition.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCondition.png" alt-text="Screenshot of the Edit Access Control Conditions window highlighting Add a condition.":::
 
 ##### Add computer account or group conditions
 
 1.  To configure computer accounts or groups, in the drop-down list, select the drop-down list box **Member of each** and change to **Member of any**.
 
-    ![Screenshot of an access control condition with Member of any selected.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompMember.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompMember.png" alt-text="Screenshot of an access control condition with Member of any selected.":::
 
     > [!NOTE]
     > This access control defines the conditions of the device or host from which the user signs on. In access control terminology, the computer account for the device or host is the user, which is why **User** is the only option.
 
 2.  Select **Add items**.
 
-    ![Screenshot of an access control condition highlighting Add items.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompAddItems.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompAddItems.png" alt-text="Screenshot of an access control condition highlighting Add items.":::
 
 3.  To change object types, select **Object Types**.
 
-    ![Animated screenshot of the object selection dialog highlighting Object Types.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_ChangeObjects.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_ChangeObjects.gif" alt-text="Screenshot of an animated view of the object selection dialog highlighting Object Types.":::
 
 4.  To select computer objects in Active Directory, select **Computers**, and then select **OK**.
 
-    ![Animated screenshot of the Object Types dialog showing Computers selected.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_ChangeObjectsComputers.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_ChangeObjectsComputers.gif" alt-text="Screenshot of an animated view of the Object Types dialog showing Computers selected.":::
 
 5.  Type the name of the computers to restrict the user, and then select **Check Names**.
 
-    ![Animated screenshot of the object selection dialog showing a computer name and the Check Names button.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_ChangeObjectsCompName.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_ChangeObjectsCompName.gif" alt-text="Screenshot of an animated view of the object selection dialog showing a computer name and the Check Names button.":::
 
 6.  Select **OK**, and create any other conditions for the computer account.
 
-    ![Screenshot of the object selection dialog with computer names resolved and the OK button highlighted.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompAddConditions.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompAddConditions.png" alt-text="Screenshot of the object selection dialog with computer names resolved and the OK button highlighted.":::
 
 7.  When done, select **OK**. The defined conditions appear for the computer account.
 
-    ![Screenshot of an access control condition showing the configured computer membership condition.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompDone.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AddCompDone.png" alt-text="Screenshot of an access control condition showing the configured computer membership condition.":::
 
 ##### Add computer claim conditions
 
 1.  To configure computer claims, drop-down Group to select the claim.
 
-    ![Animated screenshot of an access control condition showing how to select a computer claim.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CompClaim.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CompClaim.gif" alt-text="Screenshot of an animated view of an access control condition showing how to select a computer claim.":::
 
     Claims are only available if they are already provisioned in the forest.
 
 2.  Type the name of OU, the user account should be restricted to sign on.
 
-    ![Animated screenshot of an access control condition showing an organizational unit value for a computer claim.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CompClaimOUName.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CompClaimOUName.gif" alt-text="Screenshot of an animated view of an access control condition showing an organizational unit value for a computer claim.":::
 
 3.  When done, select **OK**. The box shows the defined conditions.
 
-    ![Animated screenshot of an access control condition showing a completed computer claim condition.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CompClaimComplete.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CompClaimComplete.gif" alt-text="Screenshot of an animated view of an access control condition showing a completed computer claim condition.":::
 
 ##### Troubleshoot missing computer claims
 If the claim has been provisioned, but is not available, it might only be configured for **Computer** classes.
 
 Let's say you wanted to restrict authentication based on the organizational unit (OU) of the computer, which was already configured, but only for **Computer** classes.
 
-![Animated screenshot of Active Directory Administrative Center showing an organizational unit claim configured for computers.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_RestrictComputers.gif)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_RestrictComputers.gif" alt-text="Screenshot of an animated view of Active Directory Administrative Center showing an organizational unit claim configured for computers.":::
 
 For the claim to be available to restrict User sign-on to the device, select the **User** check box.
 
-![Animated screenshot of Active Directory Administrative Center showing the User class selected for an organizational unit claim.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_RestrictUsersComputers.gif)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_RestrictUsersComputers.gif" alt-text="Screenshot of an animated view of Active Directory Administrative Center showing the User class selected for an organizational unit claim.":::
 
 #### Provision a user account with an authentication policy with ADAC
 
 1.  From the **User** account, select **Policy**.
 
-    ![Animated screenshot of a user account in Active Directory Administrative Center highlighting Policy.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_UserPolicy.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_UserPolicy.gif" alt-text="Screenshot of an animated view of a user account in Active Directory Administrative Center highlighting Policy.":::
 
 2.  Select the **Assign an authentication policy to this account** check box.
 
-    ![Animated screenshot of a user account with Assign an authentication policy to this account selected.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_UserPolicyAssign.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_UserPolicyAssign.gif" alt-text="Screenshot of an animated view of a user account with Assign an authentication policy to this account selected.":::
 
 3.  Then select the authentication policy to apply to the user.
 
-    ![Screenshot of a user account showing an authentication policy selected.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_UserPolicySelect.png)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_UserPolicySelect.png" alt-text="Screenshot of a user account showing an authentication policy selected.":::
 
 #### Configure Dynamic Access Control support on devices and hosts
 You can configure TGT lifetimes without configuring Dynamic Access Control (DAC). DAC is only needed for checking AllowedToAuthenticateFrom and AllowedToAuthenticateTo.
 
 Using either Group Policy or Local Group Policy Editor, enable **Kerberos client support for claims, compound authentication and Kerberos armoring** in Computer Configuration | Administrative Templates | System | Kerberos:
 
-![Animated screenshot of Group Policy Management Editor highlighting Kerberos client support for claims and armoring.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_KerbClientDACSupport.gif)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_KerbClientDACSupport.gif" alt-text="Screenshot of an animated view of Group Policy Management Editor highlighting Kerberos client support for claims and armoring.":::
 
 ### Troubleshoot Authentication Policies
 
 #### Determine the accounts that are directly assigned an Authentication Policy
 The accounts section in the Authentication Policy shows the accounts that have directly applied the policy.
 
-![Animated screenshot of an authentication policy showing the directly assigned accounts list.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AccountsAssigned.gif)
+:::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_AccountsAssigned.gif" alt-text="Screenshot of an animated view of an authentication policy showing the directly assigned accounts list.":::
 
 #### Use the Authentication Policy Failures - Domain Controller administrative log
 The new **Authentication Policy Failures - Domain Controller** administrative log under **Applications and Services Logs** > **Microsoft** > **Windows** > **Authentication** helps you discover failures due to Authentication Policies. The log is disabled by default. To enable it, open the shortcut menu for the log name, and then select **Enable Log**. The new events are very similar in content to the existing Kerberos TGT and service ticket auditing events. For more information about these events, see [Authentication Policies and Authentication Policy Silos](/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dn486813(v=ws.11)).
@@ -408,11 +408,11 @@ You can create an authentication policy silo by using Active Directory Administr
 
 1.  Open **Active Directory Administrative Center**, select **Authentication**, open the shortcut menu for **Authentication Policy Silos**, select **New**, and then select **Authentication Policy Silo**.
 
-    ![Animated screenshot of Active Directory Administrative Center showing the New Authentication Policy Silo command.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CreateNewAuthNPolicySilo.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_CreateNewAuthNPolicySilo.gif" alt-text="Screenshot of an animated view of Active Directory Administrative Center showing the New Authentication Policy Silo command.":::
 
 2.  In **Display name**, type a name for the silo. In **Permitted Accounts**, select **Add**, type the names of the accounts, and then select **OK**. You can specify users, computers, or service accounts. Then specify whether to use a single policy for all principals or a separate policy for each type of principal, and the name of the policy or policies.
 
-    ![Animated screenshot of a new authentication policy silo showing its display name and permitted accounts.](../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_NewAuthNPolicySiloDisplayName.gif)
+    :::image type="content" source="../media/how-to-configure-protected-accounts/ADDS_ProtectAcct_NewAuthNPolicySiloDisplayName.gif" alt-text="Screenshot of an animated view of a new authentication policy silo showing its display name and permitted accounts.":::
 
 ### Manage authentication policy silos by using Windows PowerShell
 This command creates an authentication policy silo object and enforces it.
