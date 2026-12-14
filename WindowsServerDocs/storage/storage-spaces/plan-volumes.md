@@ -3,6 +3,7 @@ title: Plan volumes on Azure Local and Windows Server clusters
 description: How to plan storage volumes on Azure Local and Windows Server clusters.
 author: robinharwood
 ms.author: roharwoo
+ai-usage: ai-assisted
 ms.topic: concept-article
 ms.date: 03/09/2026
 appliesto: [
@@ -28,11 +29,11 @@ Volumes are where you put the files your workloads need, such as VHD or VHDX fil
    >[!NOTE]
    > We use term "volume" to refer jointly to the volume and the virtual disk under it, including functionality provided by other built-in Windows features such as Cluster Shared Volumes (CSV) and ReFS. Understanding these implementation-level distinctions is not necessary to plan and deploy Storage Spaces Direct successfully.
 
-:::image type="content" source="media/plan-volumes/what-are-volumes.png" alt-text="Diagram shows three folders labeled as volumes each associated with a virtual disk labeled as volumes, all associated with a common storage pool of disks.":::
+:::image type="content" source="media/plan-volumes/what-are-volumes.png" alt-text="Diagram that shows three volumes and their virtual disks connected to a shared storage pool.":::
 
 All volumes are accessible by all servers in the cluster at the same time. Once created, they show up at **C:\ClusterStorage\\** on all servers.
 
-:::image type="content" source="media/plan-volumes/csv-folder-screenshot.png" alt-text="Screen capture shows a file explorer window titled ClusterStorage that contains volumes named Volume1, Volume2, and Volume3." lightbox="media/plan-volumes/csv-folder-screenshot.png":::
+:::image type="content" source="media/plan-volumes/csv-folder-screenshot.png" alt-text="Screenshot of File Explorer open to C:\ClusterStorage, which contains the Volume1, Volume2, and Volume3 folders." lightbox="media/plan-volumes/csv-folder-screenshot.png":::
 
 ## Choosing how many volumes to create
 
@@ -62,17 +63,19 @@ With two servers in the cluster, you can use two-way mirroring or you can use ne
 
 Two-way mirroring keeps two copies of all data, one copy on the drives in each server. Its storage efficiency is 50 percent; to write 1 TB of data, you need at least 2 TB of physical storage capacity in the storage pool. Two-way mirroring can safely tolerate one hardware failure at a time (one server or drive).
 
-:::image type="content" source="media/plan-volumes/two-way-mirror.png" alt-text="Diagram shows volumes labeled data and copy connected by circular arrows and both volumes are associated with a bank of disks in servers.":::
+:::image type="content" source="media/plan-volumes/two-way-mirror.png" alt-text="Diagram that shows a volume's data and a copy stored on disks in two servers for two-way mirroring.":::
 
 Nested resiliency provides data resiliency between servers with two-way mirroring, then adds resiliency within a server with two-way mirroring or mirror-accelerated parity. Nesting provides data resilience even when one server is restarting or unavailable. Its storage efficiency is 25 percent with nested two-way mirroring and around 35-40 percent for nested mirror-accelerated parity. Nested resiliency can safely tolerate two hardware failures at a time (two drives, or a server and a drive on the remaining server). Because of this added data resilience, we recommend using nested resiliency on production deployments of two-server clusters. For more info, see [Nested resiliency](/windows-server/storage/storage-spaces/nested-resiliency).
 
-:::image type="content" source="media/plan-volumes/nested-mirror-accelerated-parity.png" alt-text="Diagram shows nested mirror accelerated parity with two-way mirror between servers associated with a two-way mirror within each server corresponding to a parity layer within each server." lightbox="media/plan-volumes/nested-mirror-accelerated-parity.png":::
+:::image type="complex" source="media/plan-volumes/nested-mirror-accelerated-parity.png" alt-text="Diagram of nested mirror-accelerated parity across two servers, with mirroring between servers and resiliency within each server." lightbox="media/plan-volumes/nested-mirror-accelerated-parity.png":::
+The volume has a mirrored portion for blocks 0, 1, 2, 3, and so on, and a parity portion for the remaining blocks through N. A two-way mirror protects data between Server 1 and Server 2. Within Server 1, the mirror layer holds data and copy blocks, while the parity layer holds three data blocks and one parity block. Within Server 2, the mirror layer holds two copy blocks, while the parity layer holds three copy blocks and one parity block.
+:::image-end:::
 
 ### With three servers
 
 With three servers, you should use three-way mirroring for better fault tolerance and performance. Three-way mirroring keeps three copies of all data, one copy on the drives in each server. Its storage efficiency is 33.3 percent – to write 1 TB of data, you need at least 3 TB of physical storage capacity in the storage pool. Three-way mirroring can safely tolerate [at least two hardware problems (drive or server) at a time](/windows-server/storage/storage-spaces/storage-spaces-fault-tolerance#examples). If 2 nodes become unavailable the storage pool loses quorum, since 2/3 of the disks aren't available, and the virtual disks are unaccessible. However, a node can be down and one or more disks on another node can fail and the virtual disks remain online. For example, if you're rebooting one server when suddenly another drive or server fails, all data remains safe and continuously accessible.
 
-:::image type="content" source="media/plan-volumes/three-way-mirror.png" alt-text="Diagram shows a volume labeled data and two labeled copy connected by circular arrows with each volume associated with a server containing physical disks.":::
+:::image type="content" source="media/plan-volumes/three-way-mirror.png" alt-text="Diagram that shows a volume's data and two copies stored on disks in three servers for three-way mirroring.":::
 
 ### With four or more servers
 
@@ -80,15 +83,15 @@ With four or more servers, you can choose for each volume whether to use three-w
 
 Dual parity provides the same fault tolerance as three-way mirroring but with better storage efficiency. With four servers, its storage efficiency is 50.0 percent; to store 2 TB of data, you need 4 TB of physical storage capacity in the storage pool. This increases to 66.7 percent storage efficiency with seven servers, and continues up to 80.0 percent storage efficiency. The tradeoff is that parity encoding is more compute-intensive, which can limit its performance.
 
-:::image type="content" source="media/plan-volumes/dual-parity.png" alt-text="Diagram shows two volumes labeled data and two labeled parity connected by circular arrows with each volume associated with a server containing physical disks.":::
+:::image type="content" source="media/plan-volumes/dual-parity.png" alt-text="Diagram that shows data and parity information stored on disks across four servers.":::
 
 Which resiliency type to use depends on the performance and capacity requirements for your environment. Here's a table that summarizes the performance and storage efficiency of each resiliency type.
 
 | Resiliency type | Capacity efficiency | Speed | 
 | ------------------- | ----------------------  | --------- | 
-| **Mirror**         | ![Storage efficiency showing 33%](media/plan-volumes/3-way-mirror-storage-efficiency.png)<br>Three-way mirror: 33% <br>Two-way-mirror: 50%     |![Performance showing 100%](media/plan-volumes/three-way-mirror-perf.png)<br> Highest performance  |
-| **Mirror-accelerated parity** |![Storage efficiency showing around 50%](media/plan-volumes/mirror-accelerated-parity-storage-efficiency.png)<br> Depends on proportion of mirror and parity | ![Performance showing around 20%](media/plan-volumes/mirror-accelerated-parity-perf.png)<br>Much slower than mirror, but up to twice as fast as dual-parity<br> Best for large sequential writes and reads |
-| **Dual-parity**               | ![Storage efficiency showing around 80%](media/plan-volumes/dual-parity-storage-efficiency.png)<br>4 servers: 50% <br>16 servers: up to 80% | ![Performance showing around 10%](media/plan-volumes/dual-parity-perf.png)<br>Highest I/O latency & CPU usage on writes<br> Best for large sequential writes and reads |
+| **Mirror**         | :::image type="icon" source="media/plan-volumes/3-way-mirror-storage-efficiency.png":::<br>Three-way mirror: 33% <br>Two-way-mirror: 50%     |:::image type="icon" source="media/plan-volumes/three-way-mirror-perf.png":::<br> Highest performance  |
+| **Mirror-accelerated parity** |:::image type="icon" source="media/plan-volumes/mirror-accelerated-parity-storage-efficiency.png":::<br> Depends on proportion of mirror and parity | :::image type="icon" source="media/plan-volumes/mirror-accelerated-parity-perf.png":::<br>Much slower than mirror, but up to twice as fast as dual-parity<br> Best for large sequential writes and reads |
+| **Dual parity**               | :::image type="icon" source="media/plan-volumes/dual-parity-storage-efficiency.png":::<br>4 servers: 50% <br>16 servers: up to 80% | :::image type="icon" source="media/plan-volumes/dual-parity-perf.png":::<br>Highest I/O latency & CPU usage on writes<br> Best for large sequential writes and reads |
 
 #### When performance matters most
 
@@ -134,7 +137,7 @@ Size is distinct from volume's *footprint*, the total physical storage capacity 
 
 The footprints of your volumes need to fit in the storage pool.
 
-:::image type="content" source="media/plan-volumes/size-versus-footprint.png" alt-text="Diagram shows a 2 TB volume compared to a 6 TB footprint in the storage pool with a multiplier of three specified.":::
+:::image type="content" source="media/plan-volumes/size-versus-footprint.png" alt-text="Diagram showing a 2 TB volume with a 6 TB storage pool footprint, three times the volume size.":::
 
 ### Reserve capacity
 
@@ -142,7 +145,7 @@ Leaving some capacity in the storage pool unallocated gives volumes space to rep
 
 We recommend reserving the equivalent of one capacity drive per server, up to 4 drives. You may reserve more at your discretion, but this minimum recommendation guarantees an immediate, in-place, parallel repair can succeed after the failure of any drive.
 
-:::image type="content" source="media/plan-volumes/reserve.png" alt-text="Diagram shows a volume associated with several disks in a storage pool and unassociated disks marked as reserve.":::
+:::image type="content" source="media/plan-volumes/reserve.png" alt-text="Diagram that shows a volume occupying part of a storage pool, with capacity reserved for repairs.":::
 
 For example, if you have 2 servers and you're using 1 TB capacity drives, set aside 2 x 1 = 2 TB of the pool as reserve. If you have 3 servers and 1 TB capacity drives, set aside 3 x 1 = 3 TB as reserve. If you have 4 or more servers and 1 TB capacity drives, set aside 4 x 1 = 4 TB as reserve.
 
@@ -179,7 +182,9 @@ We aren't required to make all volumes the same size, but for simplicity, let's 
 
 The four volumes fit exactly on the physical storage capacity available in our pool. Perfect!
 
-:::image type="content" source="media/plan-volumes/example.png" alt-text="Diagram shows two 12 TB three-way mirror volumes each associated with 36 TB of storage and two 12 TB dual parity volumes each associated with 24 TB, all taking up 120 TB in a storage pool." lightbox="media/plan-volumes/example.png":::
+:::image type="complex" source="media/plan-volumes/example.png" alt-text="Diagram of four 12 TB volumes occupying 120 TB, with two three-way mirror volumes and two dual-parity volumes." lightbox="media/plan-volumes/example.png":::
+Volumes 1 and 2 use three-way mirroring. Each has 12 TB of usable capacity and occupies 36 TB. Volumes 3 and 4 use dual parity. Each has 12 TB of usable capacity and occupies 24 TB. Together, the four volumes occupy the 120 TB available for volumes in a storage pool that consists of 64 2-TB hard disk drives. The striped section at the end represents the 8 TB of reserved capacity.
+:::image-end:::
 
    >[!TIP]
    > You don't need to create all the volumes right away. You can always extend volumes or create new volumes later.
