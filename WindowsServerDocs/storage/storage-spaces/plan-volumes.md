@@ -91,7 +91,7 @@ Which resiliency type to use depends on the performance and capacity requirement
 | ------------------- | ----------------------  | --------- | 
 | **Mirror**         | :::image type="icon" source="media/plan-volumes/3-way-mirror-storage-efficiency.png":::<br>Three-way mirror: 33% <br>Two-way-mirror: 50%     |:::image type="icon" source="media/plan-volumes/three-way-mirror-perf.png":::<br> Highest performance  |
 | **Mirror-accelerated parity** |:::image type="icon" source="media/plan-volumes/mirror-accelerated-parity-storage-efficiency.png":::<br> Depends on proportion of mirror and parity | :::image type="icon" source="media/plan-volumes/mirror-accelerated-parity-perf.png":::<br>Much slower than mirror, but up to twice as fast as dual-parity<br> Best for large sequential writes and reads |
-| **Dual-parity**               | :::image type="icon" source="media/plan-volumes/dual-parity-storage-efficiency.png":::<br>4 servers: 50% <br>16 servers: up to 80% | :::image type="icon" source="media/plan-volumes/dual-parity-perf.png":::<br>Highest I/O latency & CPU usage on writes<br> Best for large sequential writes and reads |
+| **Dual parity**               | :::image type="icon" source="media/plan-volumes/dual-parity-storage-efficiency.png":::<br>4 servers: 50% <br>16 servers: up to 80% | :::image type="icon" source="media/plan-volumes/dual-parity-perf.png":::<br>Highest I/O latency & CPU usage on writes<br> Best for large sequential writes and reads |
 
 #### When performance matters most
 
