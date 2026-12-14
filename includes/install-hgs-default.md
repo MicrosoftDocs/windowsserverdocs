@@ -11,7 +11,7 @@ The password you specify here will only apply to the Directory Services Repair M
 You may provide any domain name of your choosing for -HgsDomainName.
 
 ```powershell
-$adminPassword = ConvertTo-SecureString -AsPlainText '<password>' -Force
+$adminPassword = Read-Host -Prompt 'Enter the Directory Services Restore Mode password' -AsSecureString
 
 Install-HgsServer -HgsDomainName 'bastion.local' -SafeModeAdministratorPassword $adminPassword -Restart
 ```
