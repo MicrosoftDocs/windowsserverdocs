@@ -2,6 +2,7 @@
 title: Extend your on-premises subnets into Azure using extended network for Azure
 description: Extend your on-premises subnets into Azure using extended network for Azure
 ms.topic: how-to
+ai-usage: ai-assisted
 author: robinharwood
 ms.author: roharwoo
 ms.date: 12/17/2019
@@ -90,7 +91,7 @@ Deployment is driven through Windows Admin Center.
 
 2. In Windows Admin Center, select **Settings** (from the upper-right corner of the page) > **Extensions**. Then select **Extensions**:
 
-    ![Screenshot showing the available extensions tab of Settings](../media/azure-extended-network/installed-extensions.png)
+    :::image type="content" source="../media/azure-extended-network/installed-extensions.png" alt-text="Screenshot of the Windows Admin Center Settings page with the Available extensions tab selected.":::
 
 3. On the **Available extensions** tab, select **Extended network**, and then select **Install**.
 
@@ -100,11 +101,11 @@ Deployment is driven through Windows Admin Center.
 
 5. In Windows Admin Center, go to **All connections** > **Add** and then select **Add** in the **Windows Server** tile. Enter the server name (and credentials if necessary) for the on-premises virtual appliance.
 
-    ![Screenshot of Windows Admin Center showing the extended network tool in Server Manager on the on-premises virtual appliance](../media/azure-extended-network/azure-extended-network.png).
+    :::image type="content" source="../media/azure-extended-network/azure-extended-network.png" alt-text="Screenshot of Windows Admin Center with Azure Extended Network selected in Server Manager.":::
 
 6. Click on **Extended network** to begin. On first open, you're presented with an overview and a setup button:
 
-    ![Image](../media/azure-extended-network/azure-extended-network-intro.png)
+    :::image type="content" source="../media/azure-extended-network/azure-extended-network-intro.png" alt-text="Screenshot of the Azure Extended Network overview page with the Set up button.":::
 
 ### Deploy extended network for Azure
 
@@ -123,19 +124,19 @@ Deployment is driven through Windows Admin Center.
 
 6. Select the subscription, resource group, and virtual network that you're extending into:
 
-    ![Azure Network](../media/azure-extended-network/azure-network.png)
+    :::image type="content" source="../media/azure-extended-network/azure-network.png" alt-text="Screenshot of the Azure Network page with the resource group, subscription, virtual network, location, and subnet fields.":::
 
     The region (Azure location) and subnet are selected automatically. Select Next: Extended-Network Gateway Setup to proceed.
 
 7. Configure the virtual appliances. The on-premises gateway should have its information populated automatically:
 
-    ![on-premises network gateway](../media/azure-extended-network/on-premises-network-gateway.png)
+    :::image type="content" source="../media/azure-extended-network/on-premises-network-gateway.png" alt-text="Screenshot of the On-Premises Extended-Network Gateway page with network addresses and UDP port 4789.":::
 
     If it looks correct, you can click **Next**.
 
 8. For the Azure virtual appliance, select the resource group and VM to use:
 
-    ![Azure Network gateway](../media/azure-extended-network/azure-network-gateway.png)
+    :::image type="content" source="../media/azure-extended-network/azure-network-gateway.png" alt-text="Screenshot of the Azure Extended-Network Gateway page with resource, virtual machine, and network address fields.":::
 
 > [!NOTE]
 > The VM list for the Azure virtual appliance only includes Azure VMs that contain Windows Server 2022 Azure Edition.  If you do not see your VM in the list, make sure it is the Azure Edition and re-create if it isn't. 
@@ -144,7 +145,7 @@ Deployment is driven through Windows Admin Center.
 
 10. Review the summary information then click **Deploy** to begin the deployment process. Deployment takes approximately 5-10 minutes. When deployment is complete, the following panel for managing the extended IP addresses appears, and the status should say **OK**:
 
-    ![installation complete](../media/azure-extended-network/installation-complete.png)
+    :::image type="content" source="../media/azure-extended-network/installation-complete.png" alt-text="Screenshot of the Azure Extended-Network page showing gateway addresses, an OK status, and a successful setup notification.":::
 
 ## Manage
 
@@ -153,17 +154,17 @@ To extend an address
 
 1. Click on **Add IPv4 Addresses**:
 
-    ![Adding ipv4 addresses](../media/azure-extended-network/add-ipv4-addresses.png)
+    :::image type="content" source="../media/azure-extended-network/add-ipv4-addresses.png" alt-text="Screenshot of the Azure Extended-Network page with the Add IPv4 Addresses button highlighted.":::
 
 2. You'll see the **Add new IPv4 Addresses** flyout on the right:
 
-    ![Add ipv4 addresses panel](../media/azure-extended-network/add-ipv4-addresses-panel.png)
+    :::image type="content" source="../media/azure-extended-network/add-ipv4-addresses-panel.png" alt-text="Screenshot of the Add new IPv4 Addresses pane with empty on-premises and Azure address fields.":::
 
 3. Use the **Add** button to manually add an address. Addresses that you add that are on-premises are reachable by the Azure Addresses that you add to the Azure Address list, and vice versa.
 
 4. Extended network for Azure scans the network to discover IP addresses, and populates the Suggestion lists based on this scan. To extend these addresses, you must use the dropdown list and select the checkbox next to the discovered address. Not all addresses are discoverable. Optionally, use the **Add** button to manually add addresses that are not discovered automatically.
 
-    ![Add ipv4 addresses panel with info](../media/azure-extended-network/add-ipv4-addresses-panel-filled.png)
+    :::image type="content" source="../media/azure-extended-network/add-ipv4-addresses-panel-filled.png" alt-text="Screenshot of the Add new IPv4 Addresses pane with custom and suggested on-premises and Azure addresses.":::
 
 5. Click **Submit** when complete. The status will change to **Updating**, then **Progressing**, and finally back to **OK** when the configuration is complete.
 

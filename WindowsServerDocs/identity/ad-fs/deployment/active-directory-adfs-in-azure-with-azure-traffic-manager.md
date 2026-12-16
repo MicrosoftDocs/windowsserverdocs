@@ -5,6 +5,7 @@ services: active-directory
 ms.topic: how-to
 ms.date: 04/08/2025
 ms.custom: sfi-image-nochange
+ai-usage: ai-assisted
 
 ---
 # High availability cross-geographic AD FS deployment in Azure with Azure Traffic Manager
@@ -16,7 +17,9 @@ A highly available cross-geographic AD FS infrastructure enables:
 * **Improved performance:** You can use the suggested deployment in this article to provide a high-performance AD FS infrastructure that can help users authenticate faster.
 
 ## Design principles
-![Overall design](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/blockdiagram.png)
+:::image type="complex" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/blockdiagram.png" alt-text="Diagram of AD FS deployments in two Azure regions connected to users and the web through Traffic Manager.":::
+The diagram shows an enterprise network with a domain controller providing Domain Name System (DNS) services and internal users connected through ExpressRoute to Azure. Azure contains two virtual networks, Geo1 and Geo2. Each virtual network has an internal subnet with two domain controller and AD FS servers behind an Azure load balancer. Each virtual network also has a perimeter subnet with two Web Application Proxy (WAP) servers behind an external load balancer. Traffic Manager uses DNS responses to direct web clients to the external load balancer in either region.
+:::image-end:::
 
 The basic design principles will be same as listed in Design principles in the article AD FS deployment in Azure. The diagram above shows a simple extension of the basic deployment to another geographical region. Below are some points to consider when extending your deployment to new geographical region
 
@@ -35,14 +38,14 @@ Follow the steps and guidelines in [AD FS deployment in Azure](how-to-connect-fe
 ### DNS labels for public IP addresses of the Internet Facing (public) Load Balancers
 As mentioned above, the Azure Traffic Manager can only refer to DNS labels as endpoints and therefore it is important to create DNS labels for the External Load Balancers' public IP addresses. Below screenshot shows how you can configure your DNS label for the public IP address.
 
-![DNS Label](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/eastfabstsdnslabel.png)
+:::image type="content" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/eastfabstsdnslabel.png" alt-text="Screenshot of an Azure public IP configuration with the DNS name label set to eastfabsts.":::
 
 ### Deploying Azure Traffic Manager
 Follow the steps below to create a traffic manager profile. For more information, you can also refer to [Manage an Azure Traffic Manager profile](/azure/traffic-manager/traffic-manager-manage-profiles).
 
 1. **Create a Traffic Manager profile:** Give your traffic manager profile a unique name. This name of the profile is part of the DNS name and acts as a prefix for the Traffic Manager domain name label. The name / prefix is added to .trafficmanager.net to create a DNS label for your traffic manager. The screenshot below shows the traffic manager DNS prefix being set as mysts and resulting DNS label will be mysts.trafficmanager.net.
 
-    ![Traffic Manager profile creation](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/trafficmanager01.png)
+    :::image type="content" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/trafficmanager01.png" alt-text="Screenshot of Azure Traffic Manager profile creation with the Performance routing method selected.":::
 2. **Traffic routing method:** There are three routing options available in traffic manager:
 
    * Priority
@@ -50,9 +53,9 @@ Follow the steps below to create a traffic manager profile. For more information
    * Weighted
 
      **Performance** is the recommended option to achieve highly responsive AD FS infrastructure. However, you can choose any routing method best suited for your deployment needs. The AD FS functionality is not impacted by the routing option selected. See [Traffic Manager traffic routing methods](/azure/traffic-manager/traffic-manager-routing-methods) for more information. In the sample screenshot above you can see the **Performance** method selected.
-3. **Configure endpoints:** In the traffic manager page, click on endpoints and select Add. This will open an Add endpoint page similar to the screenshot below
+3. **Configure endpoints:** In the traffic manager page, select **Endpoints**, and then select **Add**. This will open an Add endpoint page similar to the screenshot below
 
-   ![Configure endpoints](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/eastfsendpoint.png)
+   :::image type="content" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/eastfsendpoint.png" alt-text="Screenshot of an Azure Traffic Manager endpoint targeting the East Asia public IP address for fs.fabidentity.com.":::
 
    For the different inputs, follow the guideline below:
 
@@ -66,9 +69,9 @@ Follow the steps below to create a traffic manager profile. For more information
 
    Add endpoint for each geographical region you want the Azure Traffic Manager to route traffic to.
    For more information and detailed steps on how to add / configure endpoints in traffic manager, refer to [Add, disable, enable or delete endpoints](/azure/traffic-manager/traffic-manager-manage-endpoints)
-4. **Configure probe:** In the traffic manager page, click on Configuration. In the configuration page, you need to change the monitor settings to probe at HTTP port 80 and relative path /adfs/probe
+4. **Configure probe:** In the traffic manager page, select **Configuration**. In the configuration page, you need to change the monitor settings to probe at HTTP port 80 and relative path /adfs/probe
 
-    ![Configure probe](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/mystsconfig.png)
+    :::image type="content" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/mystsconfig.png" alt-text="Screenshot of Traffic Manager endpoint monitor settings with HTTP, port 80, and path /adfs/probe selected.":::
 
    > [!NOTE]
    > **Ensure that the status of the endpoints is ONLINE once the configuration is complete**. If all endpoints are in 'degraded' state, Azure Traffic Manager will do a best attempt to route the traffic assuming that the diagnostics is incorrect and all endpoints are reachable.
@@ -84,7 +87,9 @@ Follow the steps below to create a traffic manager profile. For more information
 ### Routing test
 A very basic test for the routing would be to try ping the federation service DNS name from a machine in each geographic region. Depending on the routing method chosen, the endpoint it actually pings will be reflected in the ping display. For example, if you selected the performance routing, then the endpoint nearest to the region of the client will be reached. Below is the snapshot of two pings from two different region client machines, one in EastAsia region and one in West US.
 
-![Routing test](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/pingtest.png)
+:::image type="complex" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/pingtest.png" alt-text="Screenshot of East Asia and West US clients resolving fs.fabidentity.com to their regional endpoints.":::
+The East Asia client runs `ping fs.fabidentity.com`, which resolves to `eastfabsts.eastasia.cloudapp.azure.com`. The West US client runs the same command, which resolves to `westfabsts.westus.cloudapp.azure.com`. In both tests, all four requests time out and the packet statistics report 100 percent loss.
+:::image-end:::
 
 ### AD FS sign-in test
 The easiest way to test AD FS is by using the IdpInitiatedSignon.aspx page. In order to be able to do that, it is required to enable the IdpInitiatedSignOn on the AD FS properties. Follow the steps below to verify your AD FS setup
@@ -94,11 +99,11 @@ The easiest way to test AD FS is by using the IdpInitiatedSignon.aspx page. In o
 2. From any external machine access ```https://<yourfederationservicedns>/adfs/ls/IdpInitiatedSignon.aspx```
 3. You should see the AD FS page like below:
 
-    ![AD FS test - authentication challenge](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/adfstest1.png)
+    :::image type="content" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/adfstest1.png" alt-text="Screenshot of the AD FS sign-in page prompting for organizational account credentials.":::
 
     and on successful sign-in, it will provide you with a success message as shown below:
 
-    ![AD FS test - authentication success](./media/active-directory-adfs-in-azure-with-azure-traffic-manager/adfstest2.png)
+    :::image type="content" source="./media/active-directory-adfs-in-azure-with-azure-traffic-manager/adfstest2.png" alt-text="Screenshot of the AD FS sign-in page confirming that the user is signed in.":::
 
 ## Related links
 * [Basic AD FS deployment in Azure](how-to-connect-fed-azure-adfs.md)

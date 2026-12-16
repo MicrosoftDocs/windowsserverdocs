@@ -195,7 +195,7 @@ $targetnode = Get-ClusterSetOptimalNodeForVM -CimSession CSMASTER -VMMemory $mem
 $cred = Get-Credential -UserName "<domain\account>" -Message "Enter credentials for the remote host"
 
 # Deploy the virtual machine on the optimal node
-Invoke-Command -ComputerName $targetnode.name -scriptblock { param([String]$storagepath); New-VM CSVM1 -MemoryStartupBytes 3072MB -path $storagepath -NewVHDPath CSVM.vhdx -NewVHDSizeBytes 4194304 } -ArgumentList @("\\SOFS-CLUSTER1\VOLUME1") -Credential $cred | Out-Null
+Invoke-Command -ComputerName $targetnode.name -scriptblock { param([String]$storagepath); New-VM CSVM1 -MemoryStartupBytes 3072MB -path $storagepath -NewVHDPath CSVM.vhdx -NewVHDSizeBytes 4194304 } -ArgumentList @("\\<server-name>\<share-name>") -Credential $cred | Out-Null
 
 Start-VM CSVM1 -ComputerName $targetnode.name | Out-Null
 Get-VM CSVM1 -ComputerName $targetnode.name | fl State, ComputerName
@@ -243,7 +243,7 @@ A storage migration is needed, as CSV paths are by design local to a single memb
 In this example, CLUSTER3 is added to the cluster set using `Add-ClusterSetMember` with the scale-out file server SOFS-CLUSTER3. To move the VM configuration and storage, the command is:
 
 ```PowerShell
-Move-VMStorage -DestinationStoragePath \\SOFS-CLUSTER3\Volume1 -Name MyVM
+Move-VMStorage -DestinationStoragePath "\\<server-name>\<share-name>" -Name MyVM
 ```
 
 Once complete, you may receive a warning:

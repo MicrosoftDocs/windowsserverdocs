@@ -4,6 +4,7 @@ title: Quick start for guarded fabric deployment
 ms.topic: quickstart
 author: robinharwood
 ms.author: roharwoo
+ai-usage: ai-assisted
 ms.date: 05/12/2025
 ms.custom: sfi-image-nochange
 ---
@@ -61,13 +62,17 @@ Now that you know what the pieces are, let's walk through an example of the depl
 
 Let's imagine this scenario—you have an existing Hyper-V fabric, like Contoso.com in the following picture, and you want to build a Windows Server 2016 guarded fabric.
 
-![Existing Hyper-V fabric](../media/Guarded-Fabric-Shielded-VM/guarded-fabric-existing-hyper-v.png)
+:::image type="complex" source="../media/Guarded-Fabric-Shielded-VM/guarded-fabric-existing-hyper-v.png" alt-text="Diagram of the existing Contoso.com Hyper-V fabric and its management infrastructure.":::
+The Contoso.com fabric consists of six Hyper-V hosts, Virtual Machine Manager, Microsoft SQL Server, and domain controllers.
+:::image-end:::
 
 ## Step 1: Deploy the Hyper-V hosts running Windows Server 2016
 
-The Hyper-V hosts need to run Windows Server 2016 Datacenter edition or later. If you are upgrading hosts, you can [upgrade](../../get-started/install-upgrade-migrate.md) from Standard edition to Datacenter edition.
+The Hyper-V hosts need to run Windows Server 2016 Datacenter edition or later. If you are upgrading hosts, you can [upgrade Windows Server](../../get-started/install-upgrade-migrate.md) from Standard edition to Datacenter edition.
 
-![Upgrade Hyper-V hosts](../../security/media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-one-upgrade-hyper-v.png)
+:::image type="complex" source="../../security/media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-one-upgrade-hyper-v.png" alt-text="Diagram that shows six Contoso.com Hyper-V hosts upgraded to Windows Server 2016.":::
+Step 1 upgrades six Hyper-V hosts to Windows Server 2016. Virtual Machine Manager manages the hosts and connects to Microsoft SQL Server and Windows Azure Pack. The diagram also shows the Contoso.com domain controllers.
+:::image-end:::
 
 ## Step 2: Deploy the Host Guardian Service (HGS)
 
@@ -82,7 +87,9 @@ If your existing Hyper-V servers don't meet the prerequisites for TPM mode (for 
 
 In our example, let's say Contoso initially deploys in AD mode in order to immediately meet compliance requirements, and plans to convert to the more secure TPM-based attestation after suitable server hardware can be purchased.
 
-![Install HGS](../media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-two-deploy-hgs.png)
+:::image type="complex" source="../media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-two-deploy-hgs.png" alt-text="Diagram that shows an HGS cluster providing external trust for the Contoso.com fabric.":::
+Step 2 deploys a three-node Host Guardian Service cluster in the relecloud.com domain. An external trust connects the HGS cluster to the Contoso.com domain controllers. The Contoso.com fabric contains six Windows Server 2016 Hyper-V hosts managed by Virtual Machine Manager, which connects to Microsoft SQL Server and Windows Azure Pack.
+:::image-end:::
 
 ## Step 3: Extract identities, hardware baselines, and code integrity policies
 
@@ -106,7 +113,9 @@ For TPM mode, three things are required:
 2.    A _hardware baseline_. If each of your Hyper-V hosts are identical, then a single baseline is all you need. If they are not, then you'll need one for each class of hardware. The baseline is in the form of a Trustworthy Computing Group logfile, or TCGlog. The TCGlog contains everything that the host did, from the UEFI firmware, through the kernel, right up to where the host is entirely booted. To capture the hardware baseline, install the Hyper-V role and the Host Guardian Hyper-V Support feature and use `Get-HgsAttestationBaselinePolicy`.
 3.    A _Code Integrity policy_. If each of your Hyper-V hosts are identical, then a single CI policy is all you need. If they are not, then you'll need one for each class of hardware. Windows Server 2016 and Windows 10 both have a new form of enforcement for CI policies, called _Hypervisor-enforced Code Integrity (HVCI)_. HVCI provides strong enforcement and ensures that a host is only allowed to run binaries that a trusted admin has allowed it to run. Those instructions are wrapped in a CI policy that is added to HGS. HGS measures each host's CI policy before they're permitted to run shielded VMs. To capture a CI policy, use `New-CIPolicy`. The policy must then be converted to its binary form using `ConvertFrom-CIPolicy`.
 
-![Extract identities, baseline, and CI policy](../media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-three-extract-identity-baseline-ci-policy.png)
+:::image type="complex" source="../media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-three-extract-identity-baseline-ci-policy.png" alt-text="Diagram that shows extracting attestation data from the Contoso.com Hyper-V hosts.":::
+Step 3 extracts the identity, hardware baseline, and code integrity policies from the six Hyper-V hosts. The diagram retains the three-node HGS cluster in relecloud.com, its external trust with the Contoso.com domain controllers, and the fabric management components from the earlier steps.
+:::image-end:::
 
 That's all—the guarded fabric is built, in terms of the infrastructure to run it.
 Now you can create a shielded VM template disk and a shielding data file so shielded VMs can be provisioned simply and securely.
@@ -126,7 +135,9 @@ Install-WindowsFeature RSAT-Shielded-VM-Tools -Restart
 
 A trustworthy administrator, such as the fabric administrator or the VM owner, will need a certificate (often provided by a Hosting Service Provider) to sign the VHDX template disk.
 
-![Shielded template disk wizard](../media/Guarded-Fabric-Shielded-VM/guarded-fabric-shielded-template-wizard.png)
+:::image type="complex" source="../media/Guarded-Fabric-Shielded-VM/guarded-fabric-shielded-template-wizard.png" alt-text="Screenshot of certificate selection in the Shielded Template Disk Creation Wizard.":::
+The **Certificate** page shows the selected signing certificate and its subject, issuer, serial number, validity dates, and thumbprint. The certificate must use RSA encryption and have a 2,048-bit key. The **Browse** button changes the certificate, and the **Next** button continues the wizard.
+:::image-end:::
 
 The disk signature is computed over the OS partition of the virtual disk.
 If anything changes on the OS partition, the signature will also change.
@@ -138,7 +149,9 @@ Review the [template disk requirements](guarded-fabric-create-a-shielded-vm-temp
 
 A shielding data file, also known as a .pdk file, captures sensitive information about the virtual machine, such as the Administrator password.
 
-![Shielding data](../media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-five-create-shielding-data.png)
+:::image type="complex" source="../media/Guarded-Fabric-Shielded-VM/guarded-fabric-deployment-step-five-create-shielding-data.png" alt-text="Diagram of the protected resources in a shielding data file.":::
+To provision a shielded VM, a tenant creates a shielding data file containing encrypted resources, scripts, and guardians. The tenant signs and encrypts the file with tenant keys. It contains template disk signatures, secrets such as guardians, the administrator password, and the Remote Desktop Protocol (RDP) certificate, a Windows Setup unattended XML file, and miscellaneous tenant files.
+:::image-end:::
 
 The shielding data file also includes the security policy setting for the shielded VM. You must choose one of two security policies when you create a shielding data file:
 
@@ -150,7 +163,9 @@ The shielding data file also includes the security policy setting for the shield
 
     A lesser level of protection that still provides the compliance benefits of being able to encrypt a VM, but allows Hyper-V admins to do things like use VM console connection and PowerShell Direct.
 
-    ![New encryption supported VM](../media/Guarded-Fabric-Shielded-VM/guarded-fabric-new-shielded-vm.png)
+    :::image type="complex" source="../media/Guarded-Fabric-Shielded-VM/guarded-fabric-new-shielded-vm.png" alt-text="Screenshot of policy settings in the Shielding Data File Wizard.":::
+    The **File and Policy Selection** page is set to create a new shielding data file for shielded templates. The **Shielded** policy is selected. This policy enables all security settings, including disk encryption, prevents Hyper-V administrators from reconfiguring those security settings, and blocks console access. The alternative **Encryption Supported** policy permits administrators to configure other security settings.
+    :::image-end:::
 
 You can add optional management pieces like VMM or Windows Azure Pack. If you'd like to create a VM without installing those pieces, see [Step by step – Creating Shielded VMs without VMM](/archive/blogs/datacentersecurity/step-by-step-creating-shielded-vms-without-vmm).
 
@@ -159,7 +174,9 @@ You can add optional management pieces like VMM or Windows Azure Pack. If you'd 
 Creating shielded virtual machines differs very little from regular virtual machines.
 In Windows Azure Pack, the experience is even easier than creating a regular VM because you only need to supply a name, shielding data file (containing the rest of the specialization information), and the VM network.
 
-![New shielded VM in Windows Azure Pack](../media/Guarded-Fabric-Shielded-VM/guarded-fabric-new-vm-config.png)
+:::image type="complex" source="../media/Guarded-Fabric-Shielded-VM/guarded-fabric-new-vm-config.png" alt-text="Screenshot of shielded VM template selection in Windows Azure Pack.":::
+The **Virtual Machine configuration** page in Windows Azure Pack lists **Encrypted - Medium VM**, **Encrypted - Small VM**, and **Medium VM** templates. **Encrypted - Medium VM** is selected. Its details identify Windows Server 2016 Standard, 1 GB of memory, one processor, one disk, one network adapter, generation 2, and shielded status set to true.
+:::image-end:::
 
 ## Next step
 
