@@ -101,7 +101,9 @@ landingContent:
         links:
           - text: Connect Windows Server to Azure Arc
             url: /azure/azure-arc/servers/onboard-windows-server?toc=/windows-server/get-started/toc.json&bc=/windows-server/breadcrumbs/toc.json
-          - text: Get Extended Security Updates
+          - text: Get Extended Security Updates for Windows Server 2016
+            url: extended-security-updates-windows-server-2016.md
+          - text: Historical guidance for Extended Security Updates for Windows Server 2012 and Windows Server 2012 R2
             url: extended-security-updates-deploy.md
           - text: Deliver Extended Security Updates with Azure Arc
             url: /azure/azure-arc/servers/deliver-extended-security-updates?toc=/windows-server/get-started/toc.json&bc=/windows-server/breadcrumbs/toc.json

@@ -4,16 +4,22 @@ description: Learn how to get Extended Security Updates (ESU) for Windows Server
 ms.topic: how-to
 author: robinharwood
 ms.author: roharwoo
-ms.date: 05/23/2025
+ms.date: 12/16/2026
 ms.mktglfcycl: manage
+ai-usage: ai-assisted
 ---
 
-# How to get Extended Security Updates (ESU) for Windows Server
+# How to get Extended Security Updates (ESU) for Windows Server 2012 and Windows Server 2012 R2
 
 Extended Security Updates (ESU) for Windows Server include security updates and bulletins rated
 *critical* and *important*. Before using ESU, you should read
 [Extended Security Updates for Windows Server Overview](extended-security-updates-overview.md) to
 understand what ESUs are, how long they're available for, and what your options are.
+
+Support for Windows Server 2012 and Windows Server 2012 R2 ended on October 10, 2023, and the
+three-year ESU period ended on October 13, 2026. This article documents the historical delivery
+options. For Windows Server 2016 guidance, see
+[Get Extended Security Updates for Windows Server 2016](extended-security-updates-windows-server-2016.md).
 
 How you get ESUs depends on where your server is hosted. You can get access to
 ESUs through the following options.
