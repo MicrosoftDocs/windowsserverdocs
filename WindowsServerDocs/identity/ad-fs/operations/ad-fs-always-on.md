@@ -51,12 +51,12 @@ The following table describes the differences in supported features between a WI
 
 | Category      | Feature       | Supported by WID  | Supported by SQL |
 | ------------------ |:-------------:| :---:|:---: |
-| AD FS Features     | Federation server farm deployment | Yes  | Yes |
-| AD FS Features     | SAML artifact resolution. Note: This isn't common for SAML applications     |   No | Yes  |
-| AD FS Features | SAML/WS-Federation token replay detection. Note: only required when AD FS receives tokens from external IDPs. This isn't required if AD FS isn't acting as a federation partner.      |    No  | Yes |
-| Database Features     |   Basic database redundancy using pull replication, where one or more servers hosting a read-only copy of the database request changes that are made on a source server host a read/write copy of the database    |   No | No  |
-| Database Features | Database redundancy using high Availability solutions, such as clustering or mirroring (at the database layer)      |    No  | Yes |
-| Additional Features | OAuth Authcode Scenario     |   Yes  | Yes |
+| **AD FS features**     | Federation server farm deployment | Yes  | Yes |
+| **AD FS features**     | SAML artifact resolution. Note: This isn't common for SAML applications     |   No | Yes  |
+| **AD FS features** | SAML/WS-Federation token replay detection. Note: only required when AD FS receives tokens from external IDPs. This isn't required if AD FS isn't acting as a federation partner.      |    No  | Yes |
+| **Database features**     |   Basic database redundancy using pull replication, where one or more servers hosting a read-only copy of the database request changes that are made on a source server host a read/write copy of the database    |   No | No  |
+| **Database features** | Database redundancy using high Availability solutions, such as clustering or mirroring (at the database layer)      |    No  | Yes |
+| **Additional features** | OAuth Authcode Scenario     |   Yes  | Yes |
 
 If you're a large organization with more than 100 trust relationships that need to provide both their internal users and external users with single-sign on access to federation applications or services, SQL is the recommended option.
 
@@ -98,16 +98,16 @@ Configuring an AD FS farm with Always On availability groups requires a small ch
 
 1.	The databases you wish to back up must be created before the AlwaysOn Availability groups can be configured.  AD FS creates its databases as part of the setup and initial configuration of the first federation service node of a new AD FS SQL Server farm.  Specify the database host name for the existing farm using SQL server. As part of the AD FS configuration, you must specify a SQL connection string, so you will have to configure the first AD FS farm to connect to a SQL instance directly (this is only temporary). For specific guidance on configuring an AD FS farm, including configuring an AD FS farm node with a SQL server connection string, see [Configure a Federation Server](../deployment/configure-a-federation-server.md).
 
-![Screenshot of the AD FS Configuration Wizard with SQL Server selected and fabvm11 entered as the database host name.](media/ad-fs-always-on/deploymentSpecifyFarm.png)
+:::image type="content" source="media/ad-fs-always-on/deploymentSpecifyFarm.png" alt-text="Screenshot of the AD FS Configuration Wizard with SQL Server selected and fabvm11 entered as the database host name.":::
 
 2.	Verify connectivity to the database using SSMS and then connect to the targeted database host name. If adding another node to the federation farm, connect to the targeted database.
 3.	Specify the SSL certificate for the AD FS farm.
 
-![Screenshot of the AD FS Configuration Wizard showing the SSL certificate login.fabrikam.com selected.](media/ad-fs-always-on/deploymentSpecifySSL.png)
+:::image type="content" source="media/ad-fs-always-on/deploymentSpecifySSL.png" alt-text="Screenshot of the AD FS Configuration Wizard showing the SSL certificate login.fabrikam.com selected.":::
 
 4.	Connect the farm to a service account or gMSA.
 
-![Screenshot of the AD FS Configuration Wizard with the Select User or Service Account dialog open for the account fabgmsa.](media/ad-fs-always-on/deploymentSpecifyServiceAccount.png)
+:::image type="content" source="media/ad-fs-always-on/deploymentSpecifyServiceAccount.png" alt-text="Screenshot of the AD FS Configuration Wizard with the Select User or Service Account dialog open for the account fabgmsa.":::
 
 5.	Complete the AD FS farm configuration and installation.
 
@@ -122,12 +122,12 @@ The Windows Server Failover Cluster role provides the For more information on Wi
 4.	On the Select installation type page, select Role-based or feature-based installation, and then select Next.
 5.	On the Select destination server page, select the SQL server where you want to install the feature, and then select Next.
 
-![Screenshot of the Add Roles and Features Wizard with server fabvm10.fabrikam.com selected as the destination.](media/ad-fs-always-on/clusteringDestinationServer.png)
+:::image type="content" source="media/ad-fs-always-on/clusteringDestinationServer.png" alt-text="Screenshot of the Add Roles and Features Wizard with server fabvm10.fabrikam.com selected as the destination.":::
 
 6.	On the Select server roles page, select Next.
 7.	On the Select features page, select the Failover Clustering check box.
 
-![Screenshot of the Add Roles and Features Wizard with the Failover Clustering feature selected.](media/ad-fs-always-on/clusteringFeature.png)
+:::image type="content" source="media/ad-fs-always-on/clusteringFeature.png" alt-text="Screenshot of the Add Roles and Features Wizard with the Failover Clustering feature selected.":::
 
 8.	On the Confirm installation selections page, select Install.
 A server restart isn't required for the Failover Clustering feature.
@@ -140,7 +140,7 @@ A server restart isn't required for the Failover Clustering feature.
 3.	On the Before You Begin page, select Next.
 4.	On the Select Servers or a Cluster page, in the Enter name box, enter the NetBIOS name or the fully qualified domain name of a server that you plan to add as a failover cluster node, and then select Add. Repeat this step for each server that you want to add. To add multiple servers at the same time, separate the names by a comma or by a semicolon. For example, enter the names in the format server1.contoso.com, server2.contoso.com. When you're finished, select Next.
 
-![Screenshot of the Validate a Configuration Wizard with fabvm10 and fabvm11 selected for cluster validation.](media/ad-fs-always-on/clusterValidationServers.png)
+:::image type="content" source="media/ad-fs-always-on/clusterValidationServers.png" alt-text="Screenshot of the Validate a Configuration Wizard after you select fabvm10 and fabvm11 for cluster validation.":::
 
 5. On the Testing Options page, select Run all tests (recommended), and then select Next.
 6. On the Confirmation page, select Next.
@@ -148,7 +148,7 @@ The Validating page displays the status of the running tests.
 7. On the Summary page, do either of the following:
 - If the results indicate that the tests completed successfully and the configuration is suited for clustering, and you want to create the cluster immediately, make sure that the Create the cluster now using the validated nodes check box is selected, and then select Finish. Then, continue to step 4 of the [Create the failover cluster procedure](../../../failover-clustering/create-failover-cluster.md#create-the-failover-cluster).
 
-![Screenshot of the Validate a Configuration Wizard showing that both nodes passed validation and that all tests shown were successful.](media/ad-fs-always-on/clusterValidationResults.png)
+:::image type="content" source="media/ad-fs-always-on/clusterValidationResults.png" alt-text="Screenshot of the Validate a Configuration Wizard showing that both nodes passed validation and that all tests in the screenshot were successful.":::
 
 -	If the results indicate that there were warnings or failures, select View Report to view the details and determine which issues must be corrected. Realize that a warning for a particular validation test indicates that this aspect of the failover cluster can be supported, but might not meet the recommended best practices.
 
@@ -166,7 +166,7 @@ The Create Cluster Wizard opens.
 4.	On the Before You Begin page, select Next.
 5.	If the Select Servers page appears, in the Enter name box, enter the NetBIOS name or the fully qualified domain name of a server that you plan to add as a failover cluster node, and then select Add. Repeat this step for each server that you want to add. To add multiple servers at the same time, separate the names by a comma or a semicolon. For example, enter the names in the format server1.contoso.com; server2.contoso.com. When you're finished, select Next.
 
-![Screenshot of the Create Cluster Wizard with fabvm10 and fabvm11 selected as cluster servers.](media/ad-fs-always-on/createClusterServers.png)
+:::image type="content" source="media/ad-fs-always-on/createClusterServers.png" alt-text="Screenshot of the Create Cluster Wizard with fabvm10 and fabvm11 selected as cluster servers.":::
 
 > [!NOTE]
 > If you chose to create the cluster immediately after running validation in the [configuration validating procedure](../../../failover-clustering/create-failover-cluster.md#run-cluster-validation-tests), you won't see the Select Servers page. The nodes that were validated are automatically added to the Create Cluster Wizard so that you do not have to enter them again.
@@ -188,7 +188,7 @@ The Create Cluster Wizard opens.
 11.	To confirm that the cluster was created, verify that the cluster name is listed under Failover Cluster Manager in the navigation tree. You can expand the cluster name, and then select items under Nodes, Storage or Networks to view the associated resources.
 Realize that it may take some time for the cluster name to successfully replicate in DNS. After successful DNS registration and replication, if you select All Servers in Server Manager, the cluster name should be listed as a server with a Manageability status of Online.
 
-![Screenshot of the Create Cluster Wizard summary showing the fabtosoCluster nodes, quorum, and DHCP address.](media/ad-fs-always-on/createClusterComplete.png)
+:::image type="content" source="media/ad-fs-always-on/createClusterComplete.png" alt-text="Screenshot of the Create Cluster Wizard summary showing the fabtosoCluster nodes, quorum, and DHCP address.":::
 
 ## Enable Always on Availability Groups with SQL Server Configuration Manager
 
@@ -200,14 +200,14 @@ Realize that it may take some time for the cluster name to successfully replicat
 6.	Select the **Enable Always On Availability Groups** check box, and then select **OK**.
 SQL Server Configuration Manager saves your change. Then, you must manually restart the SQL Server service. This enables you to choose a restart time that is best for your business requirements. When the SQL Server service restarts, Always On will be enabled, and the IsHadrEnabled server property will be set to 1.
 
-![Screenshot of SQL Server Configuration Manager with Enable Always On Availability Groups selected for the fabtosoCluster.](media/ad-fs-always-on/enableAoAGroup.png)
+:::image type="content" source="media/ad-fs-always-on/enableAoAGroup.png" alt-text="Screenshot of SQL Server Configuration Manager with Enable Always On Availability Groups selected for the fabtosoCluster.":::
 
 ## Back up AD FS Databases
 Back up the AD FS configuration and artifact databases with the full transaction logs. Place the backup in the chosen destination.
 Back up the AD FS Artifact and Configuration databases.
 - Tasks > Backup > Full > Add to a backup file > ok to create
 
-![Screenshot of SQL Server Management Studio configured for a full backup of the AdfsArtifactStore database.](media/ad-fs-always-on/backUpADFS.png)
+:::image type="content" source="media/ad-fs-always-on/backUpADFS.png" alt-text="Screenshot of SQL Server Management Studio configured for a full backup of the AdfsArtifactStore database.":::
 
 ## Create New Availability Group
 
@@ -218,25 +218,25 @@ Back up the AD FS Artifact and Configuration databases.
 5.	On the Specify Availability Group Options page, enter the name of the new availability group in the Availability group name field. This name must be a valid SQL Server identifier that is unique on the cluster and in your domain as a whole. The maximum length for an availability group name is 128 characters. e
 6.	Next, specify the cluster type. The possible cluster types depend on the SQL Server version and operating system. Choose either WSFC, EXTERNAL, or NONE. For details see [Specify Availability Group Name](/sql/database-engine/availability-groups/windows/specify-availability-group-name-page) Page
 
-![Screenshot of the New Availability Group wizard with group name fabtosoAoA and Windows Server Failover Cluster selected.](media/ad-fs-always-on/createAoAName.png)
+:::image type="content" source="media/ad-fs-always-on/createAoAName.png" alt-text="Screenshot of the New Availability Group wizard with group name fabtosoAoA and Windows Server Failover Cluster selected.":::
 
 7.	On the Select Databases page, the grid lists user databases on the connected server instance that are eligible to become the availability databases. Select one or more of the listed databases to participate in the new availability group. These databases will initially be the initial primary databases.
 For each database, the **Size** column shows the database size, if known. The **Status** column indicates whether a database meets the [prerequisites](/sql/database-engine/availability-groups/windows/prereqs-restrictions-recommendations-always-on-availability) for availability databases. If a database doesn't meet the prerequisites, a status description explains why it's ineligible; for example, it might not use the full recovery model. For more information, select the status description.
 If you change a database to make it eligible, select **Refresh** to update the databases grid.
 If the database contains a database master key, enter the password for the database master key in the Password column.
 
-![Screenshot of the New Availability Group wizard with AdfsArtifactStore and AdfsConfigurationV4 selected and meeting prerequisites.](media/ad-fs-always-on/createAoASelectDb.png)
+:::image type="content" source="media/ad-fs-always-on/createAoASelectDb.png" alt-text="Screenshot of the New Availability Group wizard with AdfsArtifactStore and AdfsConfigurationV4 selected and meeting prerequisites.":::
 
 8.On the Specify Replicas page, specify and configure one or more replicas for the new availability group. This page contains four tabs. The following table introduces these tabs. For more information, see the [Specify Replicas Page (New Availability Group Wizard: Add Replica Wizard)](/sql/database-engine/availability-groups/windows/specify-replicas-page-new-availability-group-wizard-add-replica-wizard) topic.
 
 | Tab      | Brief Description       |
 | ------------------ |:-------------:|
-| Replicas     | Use this tab to specify each instance of SQL Server that will host a secondary replica. Note that the server instance to which you're currently connected must host the primary replica. |
-| Endpoints     | Use this tab to verify any existing database mirroring endpoints and also, if this endpoint is lacking on a server instance whose service accounts use Windows Authentication, to create the endpoint automatically.|
-| Backup Preferences | Use this tab to specify your backup preference for the availability group as a whole and your backup priorities for the individual availability replicas.      |
-| Listener     | Use this tab to create an availability group listener. By default, the wizard doesn't create a listener.      |
+| **Replicas**     | Use this tab to specify each instance of SQL Server that will host a secondary replica. Note that the server instance to which you're currently connected must host the primary replica. |
+| **Endpoints**     | Use this tab to verify any existing database mirroring endpoints and also, if this endpoint is lacking on a server instance whose service accounts use Windows Authentication, to create the endpoint automatically.|
+| **Backup Preferences** | Use this tab to specify your backup preference for the availability group as a whole and your backup priorities for the individual availability replicas.      |
+| **Listener**     | Use this tab to create an availability group listener. By default, the wizard doesn't create a listener.      |
 
-![Screenshot of the New Availability Group wizard showing FABVM10 as the primary replica and FABVM11 as the secondary replica.](media/ad-fs-always-on/createAoAchooseReplica.png)
+:::image type="content" source="media/ad-fs-always-on/createAoAchooseReplica.png" alt-text="Screenshot of the New Availability Group wizard showing FABVM10 as the primary replica and FABVM11 as the secondary replica.":::
 
 9. On the Select Initial Data Synchronization page, choose how you want your new secondary databases to be created and joined to the availability group. Choose one of the following options:
 - 	Automatic seeding
@@ -250,7 +250,7 @@ In the Specify a shared network location accessible by all replicas: field, spec
 - Skip initial data synchronization
  - Select this option if you want to use your own database and log backups of your primary databases. For more information, see [Start Data Movement on an Always On Secondary Database (SQL Server)](/sql/database-engine/availability-groups/windows/start-data-movement-on-an-always-on-secondary-database-sql-server).
 
-![Screenshot of the New Availability Group wizard with Automatic seeding selected for initial data synchronization.](media/ad-fs-always-on/createAoADataSync.png)
+:::image type="content" source="media/ad-fs-always-on/createAoADataSync.png" alt-text="Screenshot of the New Availability Group wizard with Automatic seeding selected for initial data synchronization.":::
 
 9.	The **Validation** page verifies whether the values you specified in this wizard meet the requirements of the New Availability Group Wizard. To change a value, select **Previous** to return to an earlier wizard page. Then select **Next** to return to the **Validation** page, and select **Re-run Validation**.
 
@@ -264,15 +264,15 @@ In the Specify a shared network location accessible by all replicas: field, spec
 12.	When these steps complete, the **Results** page shows the result of each step. If all these steps succeed, the wizard completes the availability group configuration. If a step results in an error, you might need to complete the configuration manually or use a wizard for the failed step. For information about the cause of an error, select the associated **Error** link in the **Result** column.
 When the wizard completes, select **Close** to exit.
 
-![Screenshot of the New Availability Group wizard Validation page showing successful checks for the availability group.](media/ad-fs-always-on/createAoAValidation.png)
+:::image type="content" source="media/ad-fs-always-on/createAoAValidation.png" alt-text="Screenshot of the New Availability Group wizard Validation page showing successful checks for the availability group.":::
 
 ## Add Databases on Secondary Node
 
 1.	Restore the artifact database through the UI on the secondary node using the backup files created.
-![Screenshot of SQL Server Management Studio with Restore and Transaction Log selected from the Tasks menu for an AD FS database.](media/ad-fs-always-on/restoreDB.png)
+:::image type="content" source="media/ad-fs-always-on/restoreDB.png" alt-text="Screenshot of SQL Server Management Studio with Restore and Transaction Log selected from the Tasks menu for an AD FS database.":::
 
 2. Restore the database in a NON-RECOVERY state.
-![Screenshot of the Restore Database Options page with RESTORE WITH NORECOVERY selected.](media/ad-fs-always-on/restoreNonRecovery.png)
+:::image type="content" source="media/ad-fs-always-on/restoreNonRecovery.png" alt-text="Screenshot of the Restore Database Options page with RESTORE WITH NORECOVERY selected.":::
 
 3. Repeat process to restore the configuration database.
 
@@ -285,7 +285,7 @@ When the wizard completes, select **Close** to exit.
 5.	This opens the Join Replica to Availability Group dialog box.
 6.	To join the secondary replica to the availability group, select **OK**.
 
-![Screenshot of the Join Database to Availability Group dialog showing AdfsArtifactStore ready to join adfsAoAGroup.](media/ad-fs-always-on/jointoAoA.png)
+:::image type="content" source="media/ad-fs-always-on/jointoAoA.png" alt-text="Screenshot of the Join Database to Availability Group dialog showing AdfsArtifactStore ready to join adfsAoAGroup.":::
 
 ## Update the SQL Connection String
 Finally, use PowerShell to edit the AD FS properties to update the SQL connection string to use the DNS address of the AlwaysOn Availability group's listener.
