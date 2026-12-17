@@ -13,7 +13,7 @@ ms.custom: sfi-image-nochange
 
 ## Configure TLS cipher suite order
 
-A cipher suite is a set of cryptographic algorithms. Different Windows versions support different TLS cipher suites and priority order. See [Cipher Suites in TLS/SSL (Schannel SSP)](/windows/win32/secauthn/cipher-suites-in-schannel) for the default order supported by the Microsoft Schannel Provider in different Windows versions.
+For the latest TLS supported groups, including post-quantum groups, in Windows 11, version 24H2 and later, and Windows Server 2025, see [TLS supported groups in Windows 11 version 24H2 and later, and Windows Server 2025](/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later). For other Windows versions, see [the default cipher suite order that the Microsoft Schannel Provider supports](/windows/win32/secauthn/cipher-suites-in-schannel).
 
 > [!NOTE]
 > You can also modify the list of cipher suites by using CNG functions, see [Prioritizing Schannel Cipher Suites](/windows/win32/secauthn/prioritizing-schannel-cipher-suites) for details.
