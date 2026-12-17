@@ -88,3 +88,13 @@ groups:
     title: Disk witness
   - id: file-share-witness
     title: File share witness
+- id: windows-server-2016-esu-activation-mechanism
+  title: How to get ESUs
+  prompt: "Choose how to get ESUs:"
+  pivots:
+  - id: esu-azure-virtual-machines
+    title: Azure virtual machines
+  - id: esu-azure-arc-enabled-servers
+    title: Azure Arc-enabled servers
+  - id: esu-commercial-licensing-mak
+    title: Commercial Licensing MAK
