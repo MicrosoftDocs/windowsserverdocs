@@ -290,6 +290,7 @@ Next, configure server-to-server replication by using Windows PowerShell. You mu
         ProviderName : Microsoft-Windows-StorageReplica
         Id           : 1215
         Message      : Block copy completed for replica.
+        ```
 
        > [!NOTE]
        > By design, Storage Replica dismounts the destination volumes and their drive letters or mount points.
