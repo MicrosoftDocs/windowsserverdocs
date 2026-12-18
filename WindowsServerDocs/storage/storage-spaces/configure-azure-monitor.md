@@ -28,11 +28,11 @@ All data collected by Azure Monitor fits into one of two fundamental types: metr
 
 1. [Metrics](/azure/azure-monitor/platform/data-collection#metrics) are numerical values that describe some aspect of a system at a specific time. They're lightweight and support near real-time scenarios. Azure Monitor shows the data it collects on the **Overview** page in the Azure portal.
 
-![Diagram that shows metrics flowing into Azure Monitor Metrics Explorer for charting and analysis.](media/configure-azure-monitor/metrics.png)
+:::image type="content" source="media/configure-azure-monitor/metrics.png" alt-text="Diagram that shows metrics flowing into Azure Monitor Metrics Explorer for charting and analysis.":::
 
 2. [Logs](/azure/azure-monitor/platform/data-collection#logs) contain different kinds of data organized into records with different sets of properties for each type. Telemetry such as events and traces are stored as logs in addition to performance data so that it can all be combined for analysis. Log data collected by Azure Monitor can be analyzed with [queries](/azure/azure-monitor/log-query/log-query-overview) to quickly retrieve, consolidate, and analyze collected data. You can create and test queries using [Log Analytics](/azure/azure-monitor/log-query/portals) in the Azure portal and then either directly analyze the data using these tools or save queries for use with [visualizations](/azure/azure-monitor/visualizations) or [alert rules](/azure/azure-monitor/platform/alerts-overview).
 
-![Diagram that shows logs flowing into Azure Monitor Log Analytics for querying and analysis.](media/configure-azure-monitor/logs.png)
+:::image type="content" source="media/configure-azure-monitor/logs.png" alt-text="Diagram that shows logs flowing into Azure Monitor Log Analytics for querying and analysis.":::
 
 The following sections explain how to configure these alerts.
 
@@ -40,7 +40,7 @@ The following sections explain how to configure these alerts.
 
 Using Windows Admin Center, you can onboard your cluster to Azure Monitor.
 
-![Screenshot of an animation of Windows Admin Center onboarding two cluster nodes and connecting them to an Azure Monitor workspace.](media/configure-azure-monitor/onboarding.gif)
+:::image type="content" source="media/configure-azure-monitor/onboarding.gif" alt-text="Screenshot of an animation showing Windows Admin Center onboarding two cluster nodes to an Azure Monitor workspace.":::
 
 During onboarding, the process runs the following steps in the background. To set up your cluster manually, follow the configuration guidance in the sections that follow.
 
@@ -83,7 +83,7 @@ For more details on the following steps, see the [Log Analytics tutorial](/azure
 
 1. In the Azure portal, select **All services**. In the list of resources, type **Log Analytics**. As you type, the Azure portal filters the list. Select **Log Analytics**.<br><br>
 
-   ![Screenshot of Azure portal search results with Log Analytics highlighted under All services.](media/configure-azure-monitor/azure-portal-01.png)<br><br>
+   :::image type="content" source="media/configure-azure-monitor/azure-portal-01.png" alt-text="Screenshot of Azure portal search results with Log Analytics highlighted under All services.":::<br><br>
 
 2. Select **Create**, and then provide the following information:
 
@@ -91,7 +91,7 @@ For more details on the following steps, see the [Log Analytics tutorial](/azure
    * Select a **Subscription** to link to by selecting from the drop-down list if the default selected is not appropriate.
    * For **Resource Group**, select an existing resource group that contains one or more Azure virtual machines. <br><br>
 
-      ![Screenshot of the workspace pane configured to create the DefaultLAWorkspace workspace in an existing resource group.](media/configure-azure-monitor/create-loganalytics-workspace-02.png) <br><br>
+      :::image type="content" source="media/configure-azure-monitor/create-loganalytics-workspace-02.png" alt-text="Screenshot of the workspace pane configured to create the DefaultLAWorkspace workspace in an existing resource group."::: <br><br>
 
 3. After providing the required information on the **Log Analytics Workspace** pane, select **OK**.
 
@@ -102,7 +102,7 @@ Before installing the Microsoft Monitoring Agent for Windows, you need the works
 
 1. In the Azure portal, select **All services** from the portal menu. In the list of resources, type **Log Analytics**. As you type, the Azure portal filters the list. Select **Log Analytics**.
 2. In your list of Log Analytics workspaces, select *DefaultLAWorkspace* created earlier.
-3. Select **Advanced settings**.<br><br> ![Screenshot of the DefaultLAWorkspace menu with Advanced settings highlighted.](media/configure-azure-monitor/log-analytics-advanced-settings-01.png)<br><br>
+3. Select **Advanced settings**.<br><br> :::image type="content" source="media/configure-azure-monitor/log-analytics-advanced-settings-01.png" alt-text="Screenshot of the DefaultLAWorkspace menu with Advanced settings highlighted.":::<br><br>
 4. Select **Connected Sources**, and then select **Windows Servers**.
 5. Copy the **Workspace ID** and **Primary Key**, and save them temporarily in an editor.
 
@@ -118,13 +118,13 @@ The following steps install and configure the Microsoft Monitoring Agent. **Be s
 7. On the **Azure Log Analytics** page, complete these steps:
    1. Paste the **Workspace ID** and **Workspace Key (Primary Key)** that you copied earlier.
    1. If the computer needs to connect to the Log Analytics service through a proxy server, select **Advanced** and enter the proxy server's URL and port number. If your proxy server requires authentication, enter the username and password and then select **Next**.
-8. After you configure the settings, select **Next**.<br><br> ![Screenshot of Microsoft Monitoring Agent Setup with workspace credentials and the Azure cloud list.](media/configure-azure-monitor/log-analytics-mma-setup-laworkspace.png)<br><br>
+8. After you configure the settings, select **Next**.<br><br> :::image type="content" source="media/configure-azure-monitor/log-analytics-mma-setup-laworkspace.png" alt-text="Screenshot of Microsoft Monitoring Agent Setup with workspace credentials and the Azure cloud list.":::<br><br>
 9. On the **Ready to Install** page, review your choices and then select **Install**.
 10. On the **Configuration completed successfully** page, select **Finish**.
 
 When complete, the **Microsoft Monitoring Agent** appears in **Control Panel**. You can review your configuration and verify that the agent is connected to Log Analytics. When connected, on the **Azure Log Analytics** tab, the agent displays a message stating: **The Microsoft Monitoring Agent has successfully connected to the Microsoft Log Analytics service.**
 
-![Screenshot of Microsoft Monitoring Agent Properties showing a successful Log Analytics workspace connection.](media/configure-azure-monitor/log-analytics-mma-laworkspace-status.png)
+:::image type="content" source="media/configure-azure-monitor/log-analytics-mma-laworkspace-status.png" alt-text="Screenshot of Microsoft Monitoring Agent Properties showing a successful Log Analytics workspace connection.":::
 
 To understand the supported configuration, review [supported Windows operating systems](/azure/azure-monitor/platform/log-analytics-agent#supported-windows-operating-systems) and [network firewall configuration](/azure/azure-monitor/platform/log-analytics-agent#network-firewall-requirements).
 
@@ -132,7 +132,7 @@ To understand the supported configuration, review [supported Windows operating s
 
 In Windows Admin Center, you can configure default alerts that will apply to all servers in your Log Analytics workspace.
 
-![Screenshot of an animation of Windows Admin Center creating default Azure Monitor alerts for connected cluster nodes.](media/configure-azure-monitor/setup1.gif)
+:::image type="content" source="media/configure-azure-monitor/setup1.gif" alt-text="Screenshot of an animation showing Windows Admin Center creating Azure Monitor alerts for connected cluster nodes.":::
 
 These are the alerts and their default conditions that you can opt into:
 
@@ -147,7 +147,7 @@ These are the alerts and their default conditions that you can opt into:
 
 Once you configure the alerts in Windows Admin Center, you can see the alerts in your log analytics workspace in Azure.
 
-![Screenshot of an animation of Windows Admin Center opening the Azure portal to show the created alert rules.](media/configure-azure-monitor/setup2.gif)
+:::image type="content" source="media/configure-azure-monitor/setup2.gif" alt-text="Screenshot of an animation showing Windows Admin Center opening the Azure portal to display created alert rules.":::
 
 During onboarding, the process runs the following steps in the background. To set up your cluster manually, follow the configuration guidance in the sections that follow.
 
@@ -156,7 +156,7 @@ During onboarding, the process runs the following steps in the background. To se
 Log Analytics can collect events from the Windows event log and performance counters that you specify for longer term analysis and reporting, and take action when a particular condition is detected.  Follow these steps to configure collection of events from the Windows event log, and several common performance counters to start with.
 
 1. In the Azure portal, select **More services** from the portal menu. In the list of resources, enter **Log Analytics**. As you type, the Azure portal filters the list. Select **Log Analytics**.
-2. Select **Advanced settings**.<br><br> ![Screenshot of the DefaultLAWorkspace menu with Advanced settings highlighted.](media/configure-azure-monitor/log-analytics-advanced-settings-01.png)<br><br>
+2. Select **Advanced settings**.<br><br> :::image type="content" source="media/configure-azure-monitor/log-analytics-advanced-settings-01.png" alt-text="Screenshot of the DefaultLAWorkspace menu with Advanced settings highlighted.":::<br><br>
 3. Select **Data**, and then select **Windows Event Logs**.
 4. Add the Health Service event channel by entering the following name, and then select the plus sign (**+**).
    ```
@@ -165,7 +165,7 @@ Log Analytics can collect events from the Windows event log and performance coun
 5. In the table, check the severities **Error** and **Warning**.
 6. Select **Save** at the top of the page.
 7. Select **Windows Performance Counters** to enable collection of performance counters on a Windows computer.
-8. When you first configure Windows performance counters for a new Log Analytics workspace, the page offers the option to create several common counters, each with a check box.<br> ![Screenshot of Log Analytics Windows Performance Counters with the default counters selected.](media/configure-azure-monitor/windows-perfcounters-default.png)<br> Select **Add the selected performance counters**. Log Analytics adds the counters with a preset collection sample interval of 10 seconds.
+8. When you first configure Windows performance counters for a new Log Analytics workspace, the page offers the option to create several common counters, each with a check box.<br> :::image type="content" source="media/configure-azure-monitor/windows-perfcounters-default.png" alt-text="Screenshot of Log Analytics Windows Performance Counters with the default counters selected.":::<br> Select **Add the selected performance counters**. Log Analytics adds the counters with a preset collection sample interval of 10 seconds.
 9. Select **Save** at the top of the page.
 
 ## Creating alerts based on log data
@@ -187,7 +187,7 @@ Event
 
 Data is returned in the default list view, and you can see how many total records were returned.
 
-![Screenshot of a Log Analytics Event query returning 512 records and showing filter options.](media/configure-azure-monitor/log-analytics-portal-eventlist-01.png)
+:::image type="content" source="media/configure-azure-monitor/log-analytics-portal-eventlist-01.png" alt-text="Screenshot of a Log Analytics Event query returning 512 records and showing filter options.":::
 
 Use the filter pane to filter results without modifying the query directly. The filter pane shows several record properties for that record type. Select one or more property values to narrow your search results.
 
@@ -197,7 +197,7 @@ Select the checkbox next to **Error** under **EVENTLEVELNAME** or type the follo
 Event | where (EventLevelName == "Error")
 ```
 
-![Screenshot of a Log Analytics query that returns 21 events with the Error level.](media/configure-azure-monitor/log-analytics-portal-eventlist-02.png)
+:::image type="content" source="media/configure-azure-monitor/log-analytics-portal-eventlist-02.png" alt-text="Screenshot of a Log Analytics query that returns 21 events with the Error level.":::
 
 After you have the appropriate queries made for events you care about, save them for the next step.
 
@@ -205,15 +205,15 @@ After you have the appropriate queries made for events you care about, save them
 Now, let's walk through an example for creating an alert.
 
 1. In the Azure portal, select **All services**. In the list of resources, enter **Log Analytics**. The list filters as you enter text. Select **Log Analytics**.
-2. In the navigation pane, select **Alerts**, and then select **New Alert Rule** from the top of the page to create a new alert.<br><br> ![Screenshot of the Azure Monitor Create rule pane before you define an alert target and criteria.](media/configure-azure-monitor/alert-rule-02.png)<br>
-3. Under **Create Alert**, select your Log Analytics workspace as the resource because the alert uses a log-based signal. If you have more than one subscription, filter the results: from the **Subscription** drop-down list, select the subscription that contains the Log Analytics workspace you created earlier. Filter the **Resource Type** by selecting **Log Analytics** from the drop-down list. Finally, select the **Resource** **DefaultLAWorkspace** and then select **Done**.<br><br> ![Screenshot of the Azure Monitor Create rule pane after you select DefaultWorkspace as the alert target.](media/configure-azure-monitor/alert-rule-03.png)<br>
+2. In the navigation pane, select **Alerts**, and then select **New Alert Rule** from the top of the page to create a new alert.<br><br> :::image type="content" source="media/configure-azure-monitor/alert-rule-02.png" alt-text="Screenshot of the Azure Monitor Create rule pane before you define an alert target and criteria.":::<br>
+3. Under **Create Alert**, select your Log Analytics workspace as the resource because the alert uses a log-based signal. If you have more than one subscription, filter the results: from the **Subscription** drop-down list, select the subscription that contains the Log Analytics workspace you created earlier. Filter the **Resource Type** by selecting **Log Analytics** from the drop-down list. Finally, select the **Resource** **DefaultLAWorkspace** and then select **Done**.<br><br> :::image type="content" source="media/configure-azure-monitor/alert-rule-03.png" alt-text="Screenshot of the Azure Monitor Create rule pane after you select DefaultWorkspace as the alert target.":::<br>
 4. Under **Alert Criteria**, select **Add Criteria** to select your saved query and then specify logic that the alert rule follows.
 5. Configure the alert with the following information:
    1. From the **Based on** drop-down list, select **Metric measurement**. A metric measurement creates an alert for each object in the query with a value that exceeds your specified threshold.
    1. For the **Condition**, select **Greater than** and specify a threshold.
    1. Then define when to trigger the alert. For example, select **Consecutive breaches** and, from the drop-down list, select **Greater than** a value of 3.
    1. Under the **Evaluation based on** section, modify the **Period** value to **30** minutes and **Frequency** to 5. The rule runs every 5 minutes and returns records with a creation time in the past 30 minutes. A wider time window accounts for potential data latency and ensures the query returns data, avoiding a false negative where the alert never fires.
-6. Select **Done** to complete the alert rule.<br><br> ![Screenshot of alert logic configured for a threshold greater than 90, evaluated every 5 minutes over 30 minutes.](media/configure-azure-monitor/alert-signal-logic-02.png)<br>
+6. Select **Done** to complete the alert rule.<br><br> :::image type="content" source="media/configure-azure-monitor/alert-signal-logic-02.png" alt-text="Screenshot of alert logic configured for a threshold greater than 90, evaluated every 5 minutes over 30 minutes.":::<br>
 7. Now moving onto the second step, provide a name of your alert in the **Alert rule name** field, such as **Alert on all Error Events**.  Specify a **Description** detailing specifics for the alert, and select **Critical(Sev 0)** for the **Severity** value from the options provided.
 8. To immediately activate the alert rule on creation, accept the default value for **Enable rule upon creation**.
 9. For the third and final step, you specify an **Action Group**, which ensures that the same actions are taken each time an alert is triggered and can be used for each rule you define. Configure a new action group with the following information:
@@ -224,20 +224,20 @@ Now, let's walk through an example for creating an alert.
    1. On the **Email/SMS/Push/Voice** pane, select and set up your preference. For example, enable **Email** and enter a valid SMTP email address to receive the message.
    1. Select **OK** to save your changes.<br><br>
 
-    ![Screenshot of an Azure Monitor action group configured to send email, SMS, push, or voice notifications.](media/configure-azure-monitor/action-group-properties-01.png)
+    :::image type="content" source="media/configure-azure-monitor/action-group-properties-01.png" alt-text="Screenshot of an Azure Monitor action group configured to send email, SMS, push, or voice notifications.":::
 
 10. Select **OK** to complete the action group.
-11. Select **Create alert rule** to complete the alert rule. It starts running immediately.<br><br> ![Screenshot of the action group section with IT Operations - Notify selected and Create alert rule available.](media/configure-azure-monitor/alert-rule-01.png)<br>
+11. Select **Create alert rule** to complete the alert rule. It starts running immediately.<br><br> :::image type="content" source="media/configure-azure-monitor/alert-rule-01.png" alt-text="Screenshot of the action group section with IT Operations - Notify selected and Create alert rule available.":::<br>
 
 ### Example alert
 
 The following animation shows how to open an Azure Monitor alert from the cluster dashboard.
 
-![Screenshot of an animation of Windows Admin Center opening an Azure Monitor alert from the cluster dashboard.](media/configure-azure-monitor/alert.gif)
+:::image type="content" source="media/configure-azure-monitor/alert.gif" alt-text="Screenshot of an animation showing Windows Admin Center opening an Azure Monitor alert from the cluster dashboard.":::
 
 The following screenshot shows an example email from Azure Monitor:
 
-![Screenshot of an Azure Application Insights warning email reporting 130 failed tests against a threshold of 1.](media/configure-azure-monitor/warning.png)
+:::image type="content" source="media/configure-azure-monitor/warning.png" alt-text="Screenshot of an Azure Application Insights warning email reporting 130 failed tests against a threshold of 1.":::
 
 ## Additional References
 
