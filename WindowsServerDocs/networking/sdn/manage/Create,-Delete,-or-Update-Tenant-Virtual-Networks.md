@@ -72,7 +72,7 @@ New-NetworkControllerVirtualNetwork -ResourceId "Contoso_VNet1" -ConnectionUri $
 ## Modify an existing Virtual Network
 You can use Windows PowerShell to update an existing Virtual subnet or network.
 
-When you run the following example script, the updated resources are simply PUT to Network Controller with the same resource ID. If your tenant Contoso wants to add a new virtual subnet (`10.30.2.0/24`) to their virtual network, either you or the Contoso Administrator can use the following script.
+When you run the following example script, you send the updated resources to Network Controller by using the same resource ID. If your tenant Contoso wants to add a new virtual subnet (`10.30.2.0/24`) to their virtual network, either you or the Contoso administrator can use the following script.
 
 ```PowerShell
 $acllist = Get-NetworkControllerAccessControlList -ConnectionUri $uri -ResourceId "AllowAll"
