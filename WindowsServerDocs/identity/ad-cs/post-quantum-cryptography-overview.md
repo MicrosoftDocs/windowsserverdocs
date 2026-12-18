@@ -45,6 +45,9 @@ AD CS adopts the post-quantum algorithms standardized by the National Institute 
 
 Microsoft plans to extend support across all relevant AD CS role services, including the Certificate Enrollment Policy Web Service (CEP), Certificate Enrollment Web Service (CES), the Network Device Enrollment Service (NDES), and the Online Responder (OCSP).
 
+> [!TIP]
+> **Ready to get started with post-quantum certificates in AD CS?** Explore [ML-DSA support in AD CS](ml-dsa-overview.md) for supported scenarios and step-by-step guidance on configuring certification authorities, issuing ML-DSA certificates, and configuring Online Responders.
+
 ## Platform requirements
 
 PQC support in AD CS depends on the following prerequisites. These requirements apply to all PQC algorithms as they become available.
@@ -56,9 +59,6 @@ PQC support in AD CS depends on the following prerequisites. These requirements 
 |---|---|
 | AD CS servers | Windows Server 2025 with the 2026-05 Security update ([KB5087539](https://support.microsoft.com/help/5087539)) or later installed. |
 | Client | Windows 11, version 26H2; or Windows 11, versions 24H2 and 25H2 with the 2025-10 non-security update ([KB5067036](https://support.microsoft.com/help/5067036)) or later. |
-
-> [!TIP]
-> **Ready to get started with post-quantum certificates in AD CS?** Explore [ML-DSA support in AD CS](ml-dsa-overview.md) for supported scenarios and step-by-step guidance on configuring certification authorities, issuing ML-DSA certificates, and configuring Online Responders.
 
 ## Related content
 
