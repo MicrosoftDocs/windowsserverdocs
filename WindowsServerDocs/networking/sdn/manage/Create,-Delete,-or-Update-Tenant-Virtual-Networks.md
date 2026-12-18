@@ -25,11 +25,11 @@ The following table includes example subnet IDs and prefixes for two fictional t
 
 Tenant Name  |Virtual Subnet ID  |Virtual Subnet Prefix
 ---------|---------|---------
-Fabrikam    |5001         |24.30.1.0/24
-Fabrikam     |5002         | 24.30.2.0/20
-Contoso    |6001         |  24.30.1.0/24
-Contoso    | 6002        |  24.30.2.0/24
-Contoso     | 6003        | 24.30.3.0/24
+Fabrikam    |5001         |10.30.1.0/24
+Fabrikam     |5002         | 10.30.16.0/20
+Contoso    |6001         |  10.30.1.0/24
+Contoso    | 6002        |  10.30.2.0/24
+Contoso     | 6003        | 10.30.3.0/24
 
 The following example script uses Windows PowerShell commands exported from the **NetworkController** module to create Contoso's virtual network and one subnet:
 
@@ -56,13 +56,13 @@ $vsubnet = new-object Microsoft.Windows.NetworkController.VirtualSubnet
 $vsubnet.ResourceId = "Contoso_WebTier"
 $vsubnet.Properties = new-object Microsoft.Windows.NetworkController.VirtualSubnetProperties
 $vsubnet.Properties.AccessControlList = $acllist
-$vsubnet.Properties.AddressPrefix = "24.30.1.0/24"
+$vsubnet.Properties.AddressPrefix = "10.30.1.0/24"
 
 #Create the Virtual Network
 
 $vnetproperties = new-object Microsoft.Windows.NetworkController.VirtualNetworkProperties
 $vnetproperties.AddressSpace = new-object Microsoft.Windows.NetworkController.AddressSpace
-$vnetproperties.AddressSpace.AddressPrefixes = @("24.30.1.0/24")
+$vnetproperties.AddressSpace.AddressPrefixes = @("10.30.1.0/24")
 $vnetproperties.LogicalNetwork = $HNVProviderLogicalNetwork
 $vnetproperties.Subnets = @($vsubnet)
 New-NetworkControllerVirtualNetwork -ResourceId "Contoso_VNet1" -ConnectionUri $uri -Properties $vnetproperties
@@ -72,20 +72,20 @@ New-NetworkControllerVirtualNetwork -ResourceId "Contoso_VNet1" -ConnectionUri $
 ## Modify an existing Virtual Network
 You can use Windows PowerShell to update an existing Virtual subnet or network.
 
-When you run the following example script, the updated resources are simply PUT to Network Controller with the same resource ID. If your tenant Contoso wants to add a new virtual subnet (24.30.2.0/24) to their virtual network, either you or the Contoso Administrator can use the following script.
+When you run the following example script, you send the updated resources to Network Controller by using the same resource ID. If your tenant Contoso wants to add a new virtual subnet (`10.30.2.0/24`) to their virtual network, either you or the Contoso administrator can use the following script.
 
 ```PowerShell
 $acllist = Get-NetworkControllerAccessControlList -ConnectionUri $uri -ResourceId "AllowAll"
 
 $vnet = Get-NetworkControllerVirtualNetwork -ResourceId "Contoso_VNet1" -ConnectionUri $uri
 
-$vnet.properties.AddressSpace.AddressPrefixes += "24.30.2.0/24"
+$vnet.properties.AddressSpace.AddressPrefixes += "10.30.2.0/24"
 
 $vsubnet = new-object Microsoft.Windows.NetworkController.VirtualSubnet
 $vsubnet.ResourceId = "Contoso_DBTier"
 $vsubnet.Properties = new-object Microsoft.Windows.NetworkController.VirtualSubnetProperties
 $vsubnet.Properties.AccessControlList = $acllist
-$vsubnet.Properties.AddressPrefix = "24.30.2.0/24"
+$vsubnet.Properties.AddressPrefix = "10.30.2.0/24"
 
 $vnet.properties.Subnets += $vsubnet
 
