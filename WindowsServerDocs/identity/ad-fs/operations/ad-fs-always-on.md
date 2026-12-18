@@ -52,10 +52,10 @@ The following table describes the differences in supported features between a WI
 | Category      | Feature       | Supported by WID  | Supported by SQL |
 | ------------------ |:-------------:| :---:|:---: |
 | **AD FS features**     | Federation server farm deployment | Yes  | Yes |
-| **AD FS features**     | SAML artifact resolution. Note: This isn't common for SAML applications     |   No | Yes  |
-| **AD FS features** | SAML/WS-Federation token replay detection. Note: only required when AD FS receives tokens from external IDPs. This isn't required if AD FS isn't acting as a federation partner.      |    No  | Yes |
+| **AD FS features**     | SAML artifact resolution. Note: This feature isn't common for SAML applications     |   No | Yes  |
+| **AD FS features** | SAML/WS-Federation token replay detection. Note: This feature is only required when AD FS receives tokens from external IDPs. This feature isn't required if AD FS isn't acting as a federation partner.      |    No  | Yes |
 | **Database features**     |   Basic database redundancy using pull replication, where one or more servers hosting a read-only copy of the database request changes that are made on a source server host a read/write copy of the database    |   No | No  |
-| **Database features** | Database redundancy using high Availability solutions, such as clustering or mirroring (at the database layer)      |    No  | Yes |
+| **Database features** | Database redundancy using high availability solutions, such as clustering or mirroring (at the database layer)      |    No  | Yes |
 | **Additional features** | OAuth Authcode Scenario     |   Yes  | Yes |
 
 If you're a large organization with more than 100 trust relationships that need to provide both their internal users and external users with single-sign on access to federation applications or services, SQL is the recommended option.
