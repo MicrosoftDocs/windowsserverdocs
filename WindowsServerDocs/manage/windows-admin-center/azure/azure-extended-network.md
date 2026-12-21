@@ -93,7 +93,7 @@ Deployment is driven through Windows Admin Center.
 
     :::image type="content" source="../media/azure-extended-network/installed-extensions.png" alt-text="Screenshot of the Windows Admin Center Settings page with the Available extensions tab selected.":::
 
-3. On the **Available extensions** tab, select **Extended network**, and then select **Install**.
+3. On the **Available extensions** tab, select **Azure Extended Network**, and then select **Install**.
 
     After a few seconds, you should see a message indicating a successful installation.
 
