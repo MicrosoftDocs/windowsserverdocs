@@ -29,7 +29,7 @@ Before you can deploy Network Controller with Failover Clustering, you must comp
 
 - You have a failover cluster with at least two nodes running Azure Local 2311.2 or later.
 
-- (Optional) If you intend to deploy the Software Load Balancer and Gateway Services as VMs using Failover Cluster, download the Azure Local VHDX image for use later in this article. To learn more about downloading the VHDX, see [/azure/azure-local/deploy/download-23h2-software](Download Azure Local software).
+- (Optional) If you intend to deploy the Software Load Balancer and Gateway Services as VMs using Failover Cluster, download the Azure Local VHDX image for use later in this article. To learn more about downloading the VHDX, see [Download Azure Local software](/azure/azure-local/deploy/download-23h2-software).
 
 :::zone-end
 
