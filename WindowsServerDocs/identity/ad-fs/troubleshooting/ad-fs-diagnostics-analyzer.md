@@ -26,8 +26,8 @@ Go to the Diagnostic Analyzer under [AD FS Offline tools](../operations/offline-
 
 To run the [Diagnostics Analyzer](/windows-server/identity/ad-fs/troubleshooting/ad-fs-diagnostics-analyzer), you must install the ADFSToolbox PowerShell module. If the AD FS server has connectivity to the internet, you can install the ADFSToolbox module directly from the PowerShell gallery. If there's no connectivity to the internet, you can manually install it.
 
-[!WARNING]
-If you're using AD FS 2.1 or lower, you must install version 1.0.13 of ADFSToolbox. ADFSToolbox no longer supports AD FS 2.1 or lower on the latest versions.
+> [!WARNING]
+> If you're using AD FS 2.1 or lower, you must install version 1.0.13 of ADFSToolbox. ADFSToolbox no longer supports AD FS 2.1 or lower on the latest versions.
 
 ![AD FS diagnostics analyzer - setup](media/ad-fs-diagonostics-analyzer/step1_v2.png)
 
