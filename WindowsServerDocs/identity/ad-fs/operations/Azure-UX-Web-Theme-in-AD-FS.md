@@ -31,7 +31,7 @@ To enable the new web theme use the following procedure:
 4. Test the sign-in by going to https://\<AD FS name.domain>/adfs/ls/idpinitiatedsignon.htm
    ![Sign-on](media/Azure-UX-Web-Theme-in-AD-FS/three.png)
 
-> ![NOTE]
+> [!NOTE]
 > You need to ensure that idpinitiatedsignon has been enabled.  It is not enabled by default.  To enable idpinitiatedsignon use the following PowerShell command:  `Set-AdfsProperties –EnableIdpInitiatedSignonPage $True`
 
 ## Image Recommendations
