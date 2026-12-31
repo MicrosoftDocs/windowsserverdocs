@@ -70,7 +70,7 @@ Here are some limitations to be aware of:
 Before you start upgrading nodes, verify that the cluster is healthy and ready for the upgrade:
 
 1. Check that the cluster has sufficient capacity to maintain appropriate uptime service level agreements with one node removed.
-    - Does the cluster have enough storage, CPU, and networking resources to run the required workloads when one node is removed from the cluster?
+    - Does the cluster have enough storage, CPU, memory, and networking resources to run the required workloads when one node is removed from the cluster? For Hyper-V workloads, verify that the VMs fit on eligible remaining hosts after accounting for host and cluster memory reservations and [cluster affinity](Cluster-Affinity.md) constraints. Total cluster memory alone isn't sufficient. Account for [Dynamic Memory and Startup RAM](../virtualization/hyper-v/dynamic-memory.md) requirements if a VM must restart or fail over.
     - Are there enough nodes in the cluster to maintain the required fault tolerance with one node offline? You might want to temporarily add a node to a two node cluster to maintain fault tolerance during the upgrade.
 
 1. For Hyper-V workloads, check that all Windows Server Hyper-V hosts have CPU support for Second-Level Address Table (SLAT). Only SLAT-capable machines can use the Hyper-V role in Windows Server 2016 and newer.
